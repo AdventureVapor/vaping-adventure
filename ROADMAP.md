@@ -1,3 +1,10 @@
+## Separate Veröffentlichung der Info-Seite (13.12.2026)
+
+- [x] Eigenständige Info-Seite, Styles, Sprachumschaltung und Video/Poster für Production im Prüfbranch vorbereitet; keine Änderungen an App-, Auth- oder Cloud-Code.
+- [x] Kontakt per E-Mail; Gästebuch und Forum ausdrücklich als Preview gekennzeichnet. Rechtstexte weiterhin als Entwürfe gekennzeichnet und verlinkt.
+- [ ] Impressum: Kontaktweg, ggf. USt-ID/W-IdNr. und redaktionelle Verantwortlichkeit bestätigen. Datenschutz: tatsächliche Dienstleister, Region, Verträge, Fristen, sensible Daten und Einwilligung prüfen. AGB: Anbieterangabe und tatsächliche Vertragsannahme klären. Keine rechtliche Freigabe behauptet.
+- [ ] Links, Medien, DE/EN/FR und mobile Darstellung prüfen. Erst nach fachlicher Freigabe veröffentlichen.
+
 # Vaping Adventure – Roadmap
 
 **Arbeitsstand:** Alpha 1.3  
