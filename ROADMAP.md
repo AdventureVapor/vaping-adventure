@@ -66,6 +66,13 @@ Diese Roadmap hält fest, was bereits vorhanden ist und welche Arbeiten bis zur 
 - [ ] JSON-Backup und -Wiederherstellung erneut testen
 - [ ] Umgang mit älteren Cloud-Speicherständen ohne Wiederherstellungscode dokumentieren
 
+### Statische Prüfung des Release-Kandidaten (13.12.2026)
+
+- [x] Base64-Kodierung für große Cloud-Spielstände wieder in sichere Teilblöcke aufgeteilt; synthetische 5-MiB-Rundreise erfolgreich.
+- [x] Cloud-Schreibvorgänge wieder serialisiert, damit eine ältere parallele Speicherung keinen neueren Stand überschreibt.
+- [x] JavaScript-Syntax des Kandidaten geprüft.
+- [ ] Anmeldung, Wiederherstellung, Kontentrennung und Cloud-Synchronisierung praktisch mit Testkonten prüfen; Production bleibt unverändert.
+
 ### 5. Qualitätssicherung und Veröffentlichung
 - [ ] Alle wichtigen Funktionen einmal vollständig durchtesten
 - [ ] Fehler aus den Tests beheben
