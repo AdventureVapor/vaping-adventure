@@ -1,6 +1,13 @@
 "use strict";
 (() => {
   const pairs = {
+    "ALTES KONTO":"LEGACY ACCOUNT",
+    "Alpha-1.2-Konto erkannt":"Alpha 1.2 account detected",
+    "Du bist mit einem älteren Konto ohne erreichbare E-Mail-Adresse angemeldet. Dein Cloud-Spielstand bleibt diesem Konto zugeordnet.":"You are signed in to an older account without an accessible email address. Your cloud save remains linked to this account.",
+    "Eine direkte E-Mail-Änderung kann Bestätigungen an die alte und neue Adresse verlangen. Die alte @mva.invalid-Adresse ist nicht erreichbar.":"A direct email change may require confirmation at both the old and new addresses. The old @mva.invalid address cannot receive email.",
+    "Sicherer Umzug: Lade zuerst ein vollständiges JSON-Backup herunter. Wechsle dann zu lokal, spiele das Backup dort ein, registriere dich mit deiner echten E-Mail-Adresse und lade beim leeren neuen Cloud-Konto den lokalen Spielstand hoch. Sichere den neuen Wiederherstellungscode.":"Safe transfer: First download a complete JSON backup. Switch to local storage and restore the backup there, register with your real email address, then upload the local save when prompted by the empty new cloud account. Keep the new recovery code safe.",
+    "Prüfe anschließend Einträge, Geräte, Sorten und Fotos. Lösche das alte Konto erst, wenn der neue Stand geprüft ist und ein Backup vorliegt.":"Then verify entries, devices, strains and photos. Delete the old account only after checking the new save and keeping a backup.",
+    "JSON-Backup herunterladen":"Download JSON backup",
     "Kontakt":"Contact",
     "Mehr entdecken":"Explore more",
     "Hier findest du deine Geräte, Fotosammlung, Lerninhalte, Kontakt und Einstellungen.":"Find your devices, photo gallery, learning content, contact and settings here.",
