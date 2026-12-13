@@ -60,11 +60,14 @@ Diese Roadmap hält fest, was bereits vorhanden ist und welche Arbeiten bis zur 
 - [ ] Sicherheits- und Konfigurationscheckliste vollständig abarbeiten
 
 ### 4. Übernahme älterer Daten
-- [ ] Vorgehen für Nutzer aus Alpha 1.2 dokumentieren
-- [ ] Export der bisherigen Daten und Import in ein neues E-Mail-Konto testen
+- [x] Alpha-1.2-Konten mit `benutzername@mva.invalid` dokumentiert: Anmeldung mit altem Benutzernamen bleibt im Kandidaten möglich; Daten bleiben an der bisherigen User-ID.
+- [x] Sicherer JSON-Umzugsablauf für ein neues E-Mail-Konto dokumentiert; altes Konto erst nach erfolgreicher Prüfung und ausdrücklichem Löschauftrag entfernen.
+- [x] Hinweis ergänzt: Secure Email Change verlangt standardmäßig Bestätigung an alter und neuer Adresse; `@mva.invalid` ist dafür nicht erreichbar. Globale Sicherheitsoption nicht abschalten.
+- [ ] Umzug mit Testkonto durchspielen: altes v1-Konto anmelden, Backup exportieren, lokal wiederherstellen, neues Konto erstellen, lokalen Spielstand in neue Cloud laden und alle Datengruppen prüfen.
+- [ ] Einmaligen Wiederherstellungscode des neuen v2-Kontos sichern und Passwort-Reset mit diesem Testkonto prüfen.
+- [ ] Verhalten eines alten Kontos ohne bekanntes Kennwort dokumentieren; keine Wiederherstellung ohne verfügbaren Entschlüsselungsschlüssel versprechen.
 - [ ] CSV-Import und -Export erneut testen
 - [ ] JSON-Backup und -Wiederherstellung erneut testen
-- [ ] Umgang mit älteren Cloud-Speicherständen ohne Wiederherstellungscode dokumentieren
 
 ### Statische Prüfung des Release-Kandidaten (13.12.2026)
 
