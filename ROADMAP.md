@@ -70,6 +70,7 @@ Diese Roadmap hält fest, was bereits vorhanden ist und welche Arbeiten bis zur 
 
 - [x] Base64-Kodierung für große Cloud-Spielstände wieder in sichere Teilblöcke aufgeteilt; synthetische 5-MiB-Rundreise erfolgreich.
 - [x] Cloud-Schreibvorgänge wieder serialisiert, damit eine ältere parallele Speicherung keinen neueren Stand überschreibt.
+- [x] Wechsel zu lokal und Abmelden warten auf Cloud-Speicherung; bei Fehler wird der Wechsel abgebrochen, damit der Cloud-Spielstand nicht still verloren geht.
 - [x] JavaScript-Syntax des Kandidaten geprüft.
 - [ ] Anmeldung, Wiederherstellung, Kontentrennung und Cloud-Synchronisierung praktisch mit Testkonten prüfen; Production bleibt unverändert.
 
