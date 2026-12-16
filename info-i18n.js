@@ -119,11 +119,11 @@
       "community.guestbook.tag":"GUESTBOOK",
       "community.guestbook.title":"Greetings & feedback",
       "community.guestbook.text":"Read approved entries. You need to be signed in to a cloud account to write; new posts are reviewed before they appear.",
-      "community.guestbook.link":"View guestbook",
+      "community.guestbook.link":"Guestbook (Preview)",
       "community.forum.tag":"FORUM",
       "community.forum.title":"Join the conversation",
       "community.forum.text":"You can read topics without an account. You need to be signed in to a cloud account to post; new posts are reviewed.",
-      "community.forum.link":"Open forum",
+      "community.forum.link":"Forum (Preview)",
       "community.note":"Guestbook and forum posts may be public. Do not share private diary or health information there.",
       "legal.eyebrow":"LEGAL",
       "legal.title":"Legal texts under review.",
@@ -136,7 +136,7 @@
       "closing.title":"Curious about MVA?",
       "closing.text":"Open the main version to take a look at the app.",
       "closing.app":"Open the diary app",
-      "footer.preview":"· Preview",
+      "footer.preview":"· Info",
       "footer.text":"A project for information, documentation and reflection."
     },
     fr: {
@@ -256,11 +256,11 @@
       "community.guestbook.tag":"LIVRE D’OR",
       "community.guestbook.title":"Messages et retours",
       "community.guestbook.text":"Consultez les contributions validées. Pour écrire, vous devez être connecté à un compte cloud ; les nouveaux messages sont vérifiés avant publication.",
-      "community.guestbook.link":"Voir le livre d’or",
+      "community.guestbook.link":"Livre d’or (aperçu)",
       "community.forum.tag":"FORUM",
       "community.forum.title":"Échanger ensemble",
       "community.forum.text":"Les sujets sont consultables sans compte. Pour publier, vous devez être connecté à un compte cloud ; les nouvelles contributions sont vérifiées.",
-      "community.forum.link":"Ouvrir le forum",
+      "community.forum.link":"Forum (aperçu)",
       "community.note":"Les messages du livre d’or et du forum peuvent être publics. N’y partagez pas de données privées de votre journal ni d’informations de santé.",
       "legal.eyebrow":"INFORMATIONS LÉGALES",
       "legal.title":"Textes juridiques en cours de vérification.",
@@ -273,7 +273,7 @@
       "closing.title":"Curieux de découvrir MVA ?",
       "closing.text":"Ouvrez la version principale pour découvrir l’application.",
       "closing.app":"Ouvrir le journal",
-      "footer.preview":"· Aperçu",
+      "footer.preview":"· Info",
       "footer.text":"Un projet pour s’informer, consigner et réfléchir."
     }
   };
