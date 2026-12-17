@@ -3,8 +3,10 @@ const copy={"de":["Kontakt zu My Vaping Adventure","Fragen, technische Hinweise 
 let language="de";try{language=localStorage.getItem("mva_language")||navigator.language.split("-")[0]}catch{};if(!copy[language])language="de";
 const t=i=>copy[language][i];
 const selector=document.getElementById("contact-language");
+for(const [lang,label] of Object.entries({de:"Datensicherheit",en:"Data security",fr:"Sécurité des données"}))copy[lang].push(label);
 function applyLanguage(){document.documentElement.lang=language;document.title=t(0);document.querySelectorAll("[data-contact-text]").forEach(el=>el.textContent=t(Number(el.dataset.contactText)));if(selector)selector.value=language;}
 selector?.addEventListener("change",()=>{language=selector.value;try{localStorage.setItem("mva_language",language)}catch{};applyLanguage();});applyLanguage();
+new MutationObserver(()=>{const next=document.documentElement.lang;if(copy[next]&&next!==language){language=next;applyLanguage();}}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 const form=document.getElementById("contact"),status=document.getElementById("status"),button=form.querySelector("button");
 form.addEventListener("submit",async event=>{
  event.preventDefault();if(button.disabled)return;
