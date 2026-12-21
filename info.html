@@ -8,6 +8,12 @@
   <title data-info-title>Über MVA – My Vaping Adventure</title>
   <link rel="stylesheet" href="info.css?v=20261217-offer-icons">
 <style>.offer-icon.offer-app-icon{width:58px;height:54px;background:var(--offer-art) var(--offer-x) var(--offer-y)/var(--offer-size) no-repeat;border-radius:9px}</style>
+<style>
+.site-footer{flex-wrap:wrap}
+.site-footer .info-counter-wrap{flex:1 0 100%;width:100%;min-width:0;display:flex;justify-content:center}
+.site-footer .info-counter{width:100%;max-width:200px;margin:6px 0 0;padding:6px 10px;text-align:center;border-radius:11px;background:var(--green-dark);color:#fff;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;font-weight:700;overflow-wrap:anywhere}
+.site-footer .info-counter-since{display:block;color:#fff;font-size:10px;font-weight:400;line-height:1.3;margin-top:1px}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main" data-info-i18n="page.skip">Zum Inhalt springen</a>
@@ -241,7 +247,12 @@
     <a href="#community" data-info-i18n="nav.community">Kontakt & Community</a>
     <a href="impressum.html" data-info-i18n="nav.legal">Impressum (Entwurf)</a>
     <a href="./" data-info-i18n="nav.openApp">Tagebuch-App öffnen</a>
-  <a href="agb.html" data-info-i18n="nav.terms">AGB</a> · <a href="datenschutz.html">Datenschutz (Entwurf)</a> <a href="datensicherheit.html">Datensicherheitsblatt</a></footer>
+  <a href="agb.html" data-info-i18n="nav.terms">AGB</a> · <a href="datenschutz.html">Datenschutz (Entwurf)</a> <a href="datensicherheit.html">Datensicherheitsblatt</a>
+    <div class="info-counter-wrap">
+      <p class="info-counter" role="status" aria-live="polite"><span id="mva-info-counter">Seitenaufrufe: wird geladen …</span><span id="mva-info-counter-since" class="info-counter-since">seit 21.12.2026</span></p>
+    </div>
+  </footer>
   <script src="info-i18n.js?v=20261217-unified-nav"></script>
+  <script src="info-counter.js?v=20261221-2"></script>
 </body>
 </html>

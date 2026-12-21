@@ -6,6 +6,12 @@
 
 Diese Roadmap dokumentiert umgesetzte und vom Nutzer bestätigte Funktionen sowie noch offene Prüfungen. Ein Häkchen bedeutet, dass die Funktion umgesetzt und – soweit sinnvoll – erfolgreich geprüft wurde.
 
+## Öffentliche Info-Startseite – Seitenaufrufzähler (21.12.2026)
+- [x] Nach Betreiberfreigabe aus der Preview übernommen: kompakter dunkelgrüner Footer-Counter, DE/EN/FR, festes Startdatum 21.12.2026; Produktionszähler separat ab 0, kein Import von Preview-Aufrufen.
+- [x] Produktionsmigration `20261221104350_mva_info_counter` und neue Edge Function `mva-info-counter`: getrennte Tabelle und RPC, öffentliche direkte Lese-/Schreibzugriffe gesperrt, aggregiertes Limit 60 pro Minute. Rollen-, Inkrement- und Limitprüfungen in zurückgerollter Transaktion erfolgreich; Startwert 0 bestätigt. Keine Änderungen an bestehenden Tagebuch- oder Kontodaten. Datenschutz-Arbeitsfassung technisch ergänzt.
+- [ ] Live-Prüfung nach GitHub-Pages-Veröffentlichung; der Counter zählt Aufrufe, keine eindeutigen Personen und bietet keinen vollständigen Botschutz. Rechtliche Prüfung und Anbieterprotokolle bleiben offen.
+- [ ] App-Startseiten-Counter und spätere geschützte Betreiberstatistik separat geplant.
+
 ## Alpha 1.3 – umgesetzt und geprüft
 
 ### Konten und Anmeldung
