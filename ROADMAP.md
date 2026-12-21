@@ -4,7 +4,10 @@
 - Betreiberfreigabe nach Registrierungssperre: öffentliche Infoseite bereits vor Release auffindbar; neue Konten bleiben serverseitig gesperrt.
 - [x] Produktions-Info: Titel und Beschreibungen DE/EN/FR, selbstreferenzielle Canonical-URL, Open Graph/Twitter-Metadaten mit MVA-Logo, WebSite-JSON-LD; bestehende Inhalte, Kontaktlinks und Zähler unverändert.
 - [x] Nur die Info-Seite in der Produktions-Sitemap. App-Shell, Betreiberpostfach, Entwürfe, Kontakt-/Rechtsseiten und eingebundene Lernmaterialien mit noindex,nofollow; Preview bleibt noindex. Meta-Anweisung ersetzt keine Zugriffskontrolle.
-- [ ] GitHub-Pages-Live-Prüfung; Google Search Console und Bing Webmaster Tools (URL-Präfix https://adventurevapor.github.io/vaping-adventure/), Eigentum verifizieren, Sitemap einreichen und Indexierung der Info-Seite beantragen. Keine Registrierung neuer Benutzer vor ausdrücklicher Releasefreigabe.
+- [x] Google Search Console URL-Präfix `https://adventurevapor.github.io/vaping-adventure/` im Betreiberkonto eingerichtet; Inhaberschaft per HTML-Meta-Tag erfolgreich bestätigt. Den Verifizierungs-Meta-Tag beim Release in `index.html` unbedingt beibehalten.
+- [x] GitHub Pages erfolgreich veröffentlicht ([Deployment](https://github.com/AdventureVapor/vaping-adventure/actions/runs/50858604968)); Sitemap im Browser als XML erreichbar und bei Google eingereicht. Google meldete zunächst „Konnte nicht abgerufen werden“, deshalb Status nach erneuter Verarbeitung prüfen.
+- [x] Google-URL-Prüfung: Info-Seite zuvor nicht indexiert; Indexierung beantragt und Aufnahme in bevorzugte Crawling-Warteschlange bestätigt. Noch keine bestätigte Indexierung.
+- [ ] Sitemap-Abrufstatus und Indexierung nach Verarbeitung (ab 22.12.) kontrollieren; Bing Webmaster Tools einrichten. Keine Registrierung neuer Benutzer vor ausdrücklicher Releasefreigabe.
 - Hostwurzel-robots.txt nicht im Projektunterordner anlegen; Sitemap direkt bei Webmaster-Tools einreichen. Indexierung und Suchranking sind nicht garantiert. Mehrsprachige eigene URLs und vertiefte SEO später.
 
 ## Weihnachtsrelease – vorübergehende Registrierungssperre (21.12.2026)
