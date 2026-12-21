@@ -7,7 +7,9 @@
 - [x] Google Search Console URL-Präfix `https://adventurevapor.github.io/vaping-adventure/` im Betreiberkonto eingerichtet; Inhaberschaft per HTML-Meta-Tag erfolgreich bestätigt. Den Verifizierungs-Meta-Tag beim Release in `index.html` unbedingt beibehalten.
 - [x] GitHub Pages erfolgreich veröffentlicht ([Deployment](https://github.com/AdventureVapor/vaping-adventure/actions/runs/50858604968)); Sitemap im Browser als XML erreichbar und bei Google eingereicht. Google meldete zunächst „Konnte nicht abgerufen werden“, deshalb Status nach erneuter Verarbeitung prüfen.
 - [x] Google-URL-Prüfung: Info-Seite zuvor nicht indexiert; Indexierung beantragt und Aufnahme in bevorzugte Crawling-Warteschlange bestätigt. Noch keine bestätigte Indexierung.
-- [ ] Sitemap-Abrufstatus und Indexierung nach Verarbeitung (ab 22.12.) kontrollieren; Bing Webmaster Tools einrichten. Keine Registrierung neuer Benutzer vor ausdrücklicher Releasefreigabe.
+- [x] 22.12.2026: Google Search Console URL-Prüfung für die öffentliche `info.html`: „URL ist auf Google“ / „Seite ist indexiert“, HTTPS bestätigt. [URL-Prüfung](https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fadventurevapor.github.io%2Fvaping-adventure%2F&id=xdHXej1ZFwtojYhFws2U6Q).
+- [ ] Sitemap-Abruf weiter prüfen: Google meldet noch „Sitemap konnte nicht gelesen werden“ (letztes Lesen 21.12., 0 erkannte Seiten), unabhängig von bestätigter Indexierung der Info-Seite.
+- [ ] Bing Webmaster Tools: Anmeldeversuch über Google am 22.12. nicht abgeschlossen; keine Property angelegt. Anmeldung fortsetzen. Keine Registrierung neuer MVA-Benutzer vor ausdrücklicher Releasefreigabe.
 - Hostwurzel-robots.txt nicht im Projektunterordner anlegen; Sitemap direkt bei Webmaster-Tools einreichen. Indexierung und Suchranking sind nicht garantiert. Mehrsprachige eigene URLs und vertiefte SEO später.
 
 ## Weihnachtsrelease – vorübergehende Registrierungssperre (21.12.2026)
