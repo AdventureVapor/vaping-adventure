@@ -9,7 +9,8 @@ Diese Roadmap dokumentiert umgesetzte und vom Nutzer bestätigte Funktionen sowi
 ## Öffentliche Info-Startseite – Seitenaufrufzähler (21.12.2026)
 - [x] Nach Betreiberfreigabe aus der Preview übernommen: kompakter dunkelgrüner Footer-Counter, DE/EN/FR, festes Startdatum 21.12.2026; Produktionszähler separat ab 0, kein Import von Preview-Aufrufen.
 - [x] Produktionsmigration `20261221104350_mva_info_counter` und neue Edge Function `mva-info-counter`: getrennte Tabelle und RPC, öffentliche direkte Lese-/Schreibzugriffe gesperrt, aggregiertes Limit 60 pro Minute. Rollen-, Inkrement- und Limitprüfungen in zurückgerollter Transaktion erfolgreich; Startwert 0 bestätigt. Keine Änderungen an bestehenden Tagebuch- oder Kontodaten. Datenschutz-Arbeitsfassung technisch ergänzt.
-- [ ] Live-Prüfung nach GitHub-Pages-Veröffentlichung; der Counter zählt Aufrufe, keine eindeutigen Personen und bietet keinen vollständigen Botschutz. Rechtliche Prüfung und Anbieterprotokolle bleiben offen.
+- [x] [GitHub-Pages-Veröffentlichung](https://github.com/AdventureVapor/vaping-adventure/actions/runs/50783233093) erfolgreich; gezielter Live-Chrome-Test: erster Aufruf 1, Sprachwechsel DE/EN/FR unverändert, Neuladen 2, Datenbank-Read-back Produktion 2; Preview separat 12. Zentriertes dunkelgrünes Kästchen mit weißem Text und kleinerer Datumszeile visuell geprüft. Lokale JavaScript-Tests für Sprachwechsel, Einmalinitialisierung und Fehlerzustände erfolgreich.
+- [ ] Der Counter zählt Aufrufe, keine eindeutigen Personen und bietet keinen vollständigen Botschutz. Rechtliche Prüfung und Anbieterprotokolle bleiben offen.
 - [ ] App-Startseiten-Counter und spätere geschützte Betreiberstatistik separat geplant.
 
 ## Alpha 1.3 – umgesetzt und geprüft
