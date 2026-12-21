@@ -1,5 +1,10 @@
 # Vaping Adventure – Roadmap
 
+## Weihnachtsrelease – vorübergehende Registrierungssperre (21.12.2026)
+- [x] Supabase Auth: `Allow new users to sign up` deaktiviert, gespeichert und nach erneutem Laden im Dashboard bestätigt. E-Mail-Anmeldung und E-Mail-Bestätigung unverändert; anonyme Anmeldung bereits deaktiviert. Produktion und Preview verwenden dasselbe Auth-Projekt; bestehende Konten und Daten wurden nicht geändert. Isoliertes MVA Migration Test-Projekt unverändert.
+- [x] Temporärer Registrierungshinweis im App-Frontend DE/EN/FR; serverseitige Sperre ist maßgeblich. Quelltext-/Handler-Test erfolgreich; Live-Test ausstehend.
+- [ ] Erst nach expliziter Releasefreigabe Supabase-Registrierung wieder aktivieren, Hinweis-Script aus index.html entfernen, neue Registrierung und bestehende Anmeldung prüfen. Keine automatische Zeitfreigabe.
+
 **Arbeitsstand:** Alpha 1.3  
 **Aktive Entwicklungsumgebung:** Preview  
 **Produktivversion:** Version 1.3 wurde am 21. November 2026 veröffentlicht.
