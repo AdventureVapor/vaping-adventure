@@ -1,5 +1,12 @@
 # Vaping Adventure – Roadmap
 
+## SEO-Grundausstattung vor Weihnachtsrelease (21.12.2026)
+- Betreiberfreigabe nach Registrierungssperre: öffentliche Infoseite bereits vor Release auffindbar; neue Konten bleiben serverseitig gesperrt.
+- [x] Produktions-Info: Titel und Beschreibungen DE/EN/FR, selbstreferenzielle Canonical-URL, Open Graph/Twitter-Metadaten mit MVA-Logo, WebSite-JSON-LD; bestehende Inhalte, Kontaktlinks und Zähler unverändert.
+- [x] Nur die Info-Seite in der Produktions-Sitemap. App-Shell, Betreiberpostfach, Entwürfe, Kontakt-/Rechtsseiten und eingebundene Lernmaterialien mit noindex,nofollow; Preview bleibt noindex. Meta-Anweisung ersetzt keine Zugriffskontrolle.
+- [ ] GitHub-Pages-Live-Prüfung; Google Search Console und Bing Webmaster Tools (URL-Präfix https://adventurevapor.github.io/vaping-adventure/), Eigentum verifizieren, Sitemap einreichen und Indexierung der Info-Seite beantragen. Keine Registrierung neuer Benutzer vor ausdrücklicher Releasefreigabe.
+- Hostwurzel-robots.txt nicht im Projektunterordner anlegen; Sitemap direkt bei Webmaster-Tools einreichen. Indexierung und Suchranking sind nicht garantiert. Mehrsprachige eigene URLs und vertiefte SEO später.
+
 ## Weihnachtsrelease – vorübergehende Registrierungssperre (21.12.2026)
 - [x] Supabase Auth: `Allow new users to sign up` deaktiviert, gespeichert und nach erneutem Laden im Dashboard bestätigt. E-Mail-Anmeldung und E-Mail-Bestätigung unverändert; anonyme Anmeldung bereits deaktiviert. Produktion und Preview verwenden dasselbe Auth-Projekt; bestehende Konten und Daten wurden nicht geändert. Isoliertes MVA Migration Test-Projekt unverändert.
 - [x] Temporärer Registrierungshinweis im App-Frontend DE/EN/FR; serverseitige Sperre ist maßgeblich. Quelltext-/Handler-Test erfolgreich; Live-Test ausstehend.
