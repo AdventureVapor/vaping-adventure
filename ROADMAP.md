@@ -18,6 +18,11 @@
 - [ ] Ab 23.12.2026 Google-Leistungsbericht erneut prüfen: Suchanfragen, Impressionen, Klicks, CTR und durchschnittliche Position. Indexierung der aktualisierten Texte noch nicht bestätigt.
 - Hostwurzel-robots.txt nicht im Projektunterordner anlegen; Sitemap direkt bei Webmaster-Tools einreichen. Indexierung und Suchranking sind nicht garantiert. Mehrsprachige eigene URLs und vertiefte SEO später.
 
+## Alpha 1.4.1 – Entwicklungsstand zum 22.12.2026 (nur Preview)
+- Technische Tagesergebnisse und noch offene Freigaben gebündelt in der [Preview-Roadmap](https://github.com/AdventureVapor/vaping-adventure-preview/blob/main/roadmap.md#tagesabschluss--kumulierte-ergebnisse-22122026). Vorläufige Dateiliste, Counter-Umgebungsschutz und Medien-Sitzungsbindung vorbereitet; drei CI-Workflows auf dem geprüften Preview-Code erfolgreich.
+- Produktions-App bleibt Alpha 1.3; keine Übernahme des Preview-App-Codes, keine Backend-Migration, kein neuer produktiver App-Counter und keine Änderung bestehender Konten. Nur die zuvor freigegebenen SEO-Änderungen der öffentlichen Infoseite sind live.
+- Zieltermin 24.12.2026 (Reserve 25.–26.12.) nur nach vollständiger Speicher-/Medien-/Rückweg-Regression, Betreiberabnahme und ausdrücklicher Freigabe. PC-Praxistests (u.a. Schritt 12, Kontodaten, Backup) vertagt, Registrierung bleibt gesperrt.
+
 ## Weihnachtsrelease – vorübergehende Registrierungssperre (21.12.2026)
 - [x] Supabase Auth: `Allow new users to sign up` deaktiviert, gespeichert und nach erneutem Laden im Dashboard bestätigt. E-Mail-Anmeldung und E-Mail-Bestätigung unverändert; anonyme Anmeldung bereits deaktiviert. Produktion und Preview verwenden dasselbe Auth-Projekt; bestehende Konten und Daten wurden nicht geändert. Isoliertes MVA Migration Test-Projekt unverändert.
 - [x] Temporärer Registrierungshinweis im App-Frontend DE/EN/FR; serverseitige Sperre ist maßgeblich. Quelltext-/Handler-Test erfolgreich; Live-Test ausstehend.
