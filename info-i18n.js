@@ -19,7 +19,7 @@
       "preview.strip":"Public information page · legal texts under review",
       "hero.eyebrow":"MY VAPING ADVENTURE",
       "hero.title":"Inform without condemning.",
-      "hero.lead":"A personal diary and learning space about vaping, smoking and other substances people use for enjoyment. A place for personal experience, honest information and individual choices.",
+      "hero.lead":"My Vaping Adventure (MVA) is a free, private vaping and consumption diary for adults. Record vaping and smoking, recognise your own habits and learn about consumption and its risks.",
       "hero.app":"Open the diary app",
       "hero.mission":"Read our principles",
       "hero.note":"No hype.<br>No shaming.<br><strong>Both sides in view.</strong>",
@@ -69,7 +69,7 @@
       "mission.principle7.title":"Openness and shared learning",
       "mission.principle7.text":"We publish MVA’s own source code under the MIT License so others can inspect, use and build on it. Third-party materials remain excluded; changes to the official project are managed by Patrick and authorized contributors.",
       "offer.eyebrow":"WHAT MVA OFFERS",
-      "offer.title":"A place to document and learn.",
+      "offer.title":"Vaping diary, education and reflection on consumption.",
       "offer.lead":"The app combines a personal diary with learning materials and tools for reflection.",
       "offer.diary.title":"Vaping diary",
       "offer.diary.text":"Record different forms of consumption, filter entries and review weekly summaries.",
@@ -157,7 +157,7 @@
       "preview.strip":"Page d’information publique · textes juridiques en cours de vérification",
       "hero.eyebrow":"MY VAPING ADVENTURE",
       "hero.title":"Informer sans condamner.",
-      "hero.lead":"Un journal personnel et un espace d’apprentissage autour du vapotage, du tabac et d’autres produits consommés pour le plaisir. Un lieu pour partager des expériences, consulter des informations honnêtes et faire ses propres choix.",
+      "hero.lead":"My Vaping Adventure (MVA) est un journal privé et gratuit de vapotage et de consommation pour adultes. Consignez le vapotage et le tabagisme, identifiez vos habitudes et informez-vous sur la consommation et ses risques.",
       "hero.app":"Ouvrir l’application journal",
       "hero.mission":"Lire nos principes",
       "hero.note":"Sans enjoliver.<br>Sans culpabiliser.<br><strong>Les deux côtés en vue.</strong>",
@@ -207,7 +207,7 @@
       "mission.principle7.title":"Ouverture et apprentissage partagé",
       "mission.principle7.text":"Nous publions le code source propre à MVA sous licence MIT afin que chacun puisse l’examiner, l’utiliser et le faire évoluer. Les contenus tiers restent exclus ; les modifications du projet officiel sont gérées par Patrick et les contributeurs autorisés.",
       "offer.eyebrow":"CE QUE PROPOSE MVA",
-      "offer.title":"Un espace pour noter et apprendre.",
+      "offer.title":"Journal de vapotage, éducation et réflexion sur la consommation.",
       "offer.lead":"L’application associe un journal personnel à des contenus pédagogiques et à des outils de réflexion.",
       "offer.diary.title":"Journal de vapotage",
       "offer.diary.text":"Consigner les différents modes de consommation, filtrer les entrées et consulter les bilans hebdomadaires.",
@@ -338,14 +338,14 @@
     const title = document.querySelector("[data-info-title]");
     if (title) {
       if (!originalText.has(title)) originalText.set(title,title.textContent);
-      title.textContent = language === "de" ? originalText.get(title) : (language === "en" ? "My Vaping Adventure — Vaping Diary & Education" : "My Vaping Adventure — Journal de consommation et éducation");
+      title.textContent = language === "de" ? originalText.get(title) : (language === "en" ? "My Vaping Adventure — Free Vaping Diary" : "My Vaping Adventure — Journal de vapotage gratuit");
     }
     const description = document.querySelector("[data-info-description]");
     if (description) {
       const original = originalAttr(description,"content");
       const values = {
-        en:"Free personal consumption diary for adults: record vaping and smoking, reflect on habits and explore factual learning materials.",
-        fr:"Journal de consommation gratuit pour adultes : documenter le vapotage et le tabagisme, réfléchir à ses habitudes et découvrir des ressources éducatives."
+        en:"Free vaping and consumption diary for adults: record vaping and smoking, review your habits and learn about controlled consumption.",
+        fr:"Journal gratuit de vapotage et de consommation pour adultes : consignez le vapotage et le tabagisme, examinez vos habitudes et informez-vous sur la maîtrise de la consommation."
       };
       description.setAttribute("content",language === "de" ? original : values[language]);
     }
