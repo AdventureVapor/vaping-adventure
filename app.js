@@ -848,8 +848,8 @@ function showRecoveryCode(code,isRotation=false){$('#modal-root').innerHTML='';r
 let cloudLoginPending=false;
 // Preview only. Keep acknowledgments separate from editable profile and key metadata.
 const accountDocuments=[
- ['terms','agb.html','0.2 · 2026-12-23'],
- ['privacy','datenschutz.html','2026-12-23'],
+ ['terms','agb.html','0.3 · 2026-12-27'],
+ ['privacy','datenschutz.html','2026-12-27'],
  ['dataSecurity','datensicherheit.html','2026-12-23']
 ];
 const accountLegalText={
