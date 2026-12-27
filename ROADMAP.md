@@ -1,5 +1,13 @@
 # Vaping Adventure – Roadmap
 
+## Sonderarbeitspaket 27.12.2026 – Urheberrecht und gestaffelter Release
+- Preview-Repository bleibt privat; unveränderter Entwicklungsstand zusätzlich im privaten Archivzweig `archive/kontrolliert-vapen-2026-12-27` gesichert.
+- Kontrolliert Vapen ist bis zur schriftlichen Rechteklärung vom öffentlichen Release ausgeschlossen. Keine Übernahme von Programmtexten, Arbeitsblättern oder Modulen.
+- 1.4.1 wird schrittweise aus der Produktion aufgebaut: zuerst geprüfte Navigation und 3D-Icons für vorhandene Seiten; danach freigegebene Ansichten, Cloud-Funktionen, Nachrichten und Berichte. Education separat auf Rechte prüfen.
+- Registrierungssperre und Produktionskonfiguration bleiben unverändert. Kein Eingriff in Benutzer- oder Supabase-Daten.
+- Offen: Preview-Pages-Erreichbarkeit, Prüfung früherer öffentlicher Stände, tatsächliche Rechteinhaber und schriftliche Nutzungserlaubnis. Keine automatische Wiederveröffentlichung des privaten Repositorys.
+
+
 ## SEO-Grundausstattung vor Weihnachtsrelease (21.12.2026)
 - Betreiberfreigabe nach Registrierungssperre: öffentliche Infoseite bereits vor Release auffindbar; neue Konten bleiben serverseitig gesperrt.
 - [x] Produktions-Info: Titel und Beschreibungen DE/EN/FR, selbstreferenzielle Canonical-URL, Open Graph/Twitter-Metadaten mit MVA-Logo, WebSite-JSON-LD; bestehende Inhalte, Kontaktlinks und Zähler unverändert.

@@ -3,6 +3,7 @@
   const pairs = {
     "ADVENTURE · DEIN PRIVATES TAGEBUCH":"ADVENTURE · YOUR PRIVATE DIARY",
     "Nur auf diesem Gerät":"On this device only",
+    "Mobile Navigation":"Mobile navigation","Vorherige Navigationssymbole":"Previous navigation icons","Weitere Navigationssymbole":"More navigation icons","Tagebuch":"Diary","Galerie":"Gallery","Speicher":"Storage","Mehr":"More","Kontakt":"Contact","Hier findest du alle verfügbaren Bereiche der App.":"Find all available app sections here.","Deine Übersicht":"Your overview","Deine Sortensammlung":"Your strain collection","Deine Quests und Ziele":"Your quests and goals","Nachricht an MVA senden":"Send a message to MVA","Über My Vaping Adventure":"About My Vaping Adventure",
     "DEIN BEREICH":"YOUR SPACE","Übersicht":"Overview","Strain Collection":"Strain Collection","Geräte":"Devices","Photo Gallery":"Photo Gallery",
     "DEIN PERSÖNLICHES TAGEBUCH":"YOUR PERSONAL DIARY","Schön, dass du da bist.":"Welcome back.",
     "Halte deine Sessions, Geräte und Entdeckungen an einem Ort fest.":"Keep your sessions, devices and discoveries in one place.",
