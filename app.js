@@ -850,7 +850,7 @@ let cloudLoginPending=false;
 const accountDocuments=[
  ['terms','agb.html','0.3 · 2026-12-27'],
  ['privacy','datenschutz.html','2026-12-27'],
- ['dataSecurity','datensicherheit.html','2026-12-23']
+ ['dataSecurity','datensicherheit.html','2026-12-25']
 ];
 const accountLegalText={
  de:['Bestätigungen für dein Konto','Bitte prüfe die folgenden Entwürfe. Wir speichern deine Bestätigungen mit Datum und Dokumentversion in deinem Konto.','Ich akzeptiere die AGB.','Ich habe die Datenschutzerklärung zur Kenntnis genommen.','Ich habe die Hinweise zur Datensicherheit zur Kenntnis genommen.','Bestätigen und anmelden','Abbrechen','Noch nicht bestätigt','Anmeldung abgebrochen.','Bestätigungen konnten nicht überprüft werden. Bitte erneut anmelden.','Dokument öffnen'],
