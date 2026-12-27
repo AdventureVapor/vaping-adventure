@@ -315,7 +315,9 @@ async function cloudFetch(path,options={},retry=true){
  const session=boundSession||cloudSession;
  const assertSession=()=>{
   if(boundSession&&boundSession!==cloudSession)throw Error('Cloud-Konto gewechselt.');
-  if(session&&cloudConsentStoppedSessions.has(session)&&!path.startsWith('/auth/'))throw Error(cloudConsentText().busy);
+  if(session&&cloudConsentStoppedSessions.has(session)&&!path.startsWith('/auth/')){
+   if(path!==cloudConsentRpcPath||!['status','withdraw'].includes(JSON.parse(requestOptions.body||'{}').p_action))throw Error(cloudConsentText().busy);
+  }
  };
  assertSession();
  const c=cloudConfig(),base=c.url.replace(/\/$/,'');
@@ -852,7 +854,7 @@ let cloudLoginPending=false;
 // Preview only. Keep acknowledgments separate from editable profile and key metadata.
 const accountDocuments=[
  ['terms','agb.html','0.3 · 2026-12-27'],
- ['privacy','datenschutz.html','2026-12-27'],
+ ['privacy','datenschutz.html','2026-12-27 · 2'],
  ['dataSecurity','datensicherheit.html','2026-12-25']
 ];
 const accountLegalText={
@@ -890,11 +892,11 @@ async function confirmAccountDocuments(session){
  const read=async data=>{
   const user=await cloudFetch('/auth/v1/user',{session,headers:{Authorization:'Bearer '+session.token},...(data?{method:'PUT',body:JSON.stringify({data:{mva_legal_v1:data}})}:{})});
   if(session!==cloudSession||!session.userId||user.id!==session.userId)throw Error(t[9]);
-  return {documents:accountConfirmations(user.user_metadata),consent:user.user_metadata?.[cloudConsentKey]};
+  return accountConfirmations(user.user_metadata);
  };
- const initial=await read(),existing=initial.documents;
+ const existing=await read();
  const missing=accountDocuments.filter(([key])=>!existing[key]);
- const needsCloudConsent=!validCloudConsent(initial.consent);
+ const needsCloudConsent=!validCloudConsent(await cloudConsentRecord(session));
  if(!missing.length&&!needsCloudConsent)return;
  if(!await requestAccountConfirmations(missing,t,needsCloudConsent))throw Error(needsCloudConsent?c.denied:t[8]);
  if(session!==cloudSession)throw Error(t[9]);
@@ -903,16 +905,14 @@ async function confirmAccountDocuments(session){
   const next={...existing};
   for(const [key,,version] of missing)next[key]={accepted:true,version,acceptedAt};
   await read(next);
-  const saved=(await read()).documents;
+  const saved=await read();
   if(accountDocuments.some(([key])=>saved[key]?.acceptedAt!==next[key].acceptedAt))throw Error(t[9]);
  }
  if(needsCloudConsent){
-  const record={version:cloudConsentVersion,status:'granted',acceptedAt,withdrawnAt:null};
-  if(!validCloudConsent(await storeCloudConsent(session,record)))throw Error(c.failed);
+  if(!validCloudConsent(await storeCloudConsent(session)))throw Error(c.failed);
  }else if(!validCloudConsent(await cloudConsentRecord(session)))throw Error(c.failed);
 }
 const cloudConsentVersion='2026-12-27-v1';
-const cloudConsentKey='mva_cloud_consent_v1';
 let cloudConsentWithdrawalPending=false;
 const cloudConsentStoppedSessions=new WeakSet();
 const cloudConsentCopy={
@@ -921,26 +921,30 @@ const cloudConsentCopy={
  fr:{title:'Consentement facultatif au cloud',intro:'À votre demande, MVA conserve votre journal, votre bien-être, vos objectifs personnels, vos témoignages privés, vos paramètres et les médias associés sous forme chiffrée dans votre compte cloud Supabase. Ces informations peuvent contenir des données de santé. Le but est la sauvegarde et la synchronisation liées à votre compte. Sans consentement, vous pouvez continuer à utiliser MVA localement. Retirez votre consentement dans les paramètres ou dans Stockage et sauvegarde. Le retrait met fin au traitement futur sur cette base ; les données stockées ne sont pas supprimées automatiquement. Consultez la politique de confidentialité pour les demandes de suppression.',check:'Je consens explicitement au traitement décrit, y compris mes éventuelles données de santé, pour le stockage et la synchronisation facultatifs dans le cloud.',accept:'Consentir et ouvrir le cloud',decline:'Utiliser uniquement en local',privacy:'Politique de confidentialité',denied:'Aucun consentement au cloud. Vous pouvez continuer en local.',failed:'Impossible de vérifier le consentement au cloud.',withdraw:'Retirer le consentement au cloud',active:'Le consentement concerne le stockage facultatif dans le cloud. Vous pouvez exporter une sauvegarde JSON avant le retrait.',local:'Le retrait est possible sans ouvrir votre sauvegarde cloud. Saisissez les identifiants dans Stockage et sauvegarde, puis choisissez le retrait.',warning:'Retirer le consentement et terminer cette session cloud ? Aucune nouvelle sauvegarde cloud ne sera lancée. Les opérations déjà en cours seront attendues. Les modifications non sauvegardées seront perdues en revenant à votre ancienne sauvegarde locale. Exportez au besoin une sauvegarde JSON avant de continuer. Les données cloud existantes ne seront pas supprimées. Fermez les autres onglets de l’application.',localWarning:'Retirer le consentement pour ce compte sans charger la sauvegarde cloud ? Les données existantes ne seront pas supprimées. Fermez les autres onglets de l’application.',done:'Retrait confirmé dans le compte. Cette application fonctionne maintenant en local. Consultez la politique de confidentialité pour la suppression.',uncertain:'Impossible de confirmer le retrait. Cette application n’utilise plus le cloud. Réessayez dans Stockage et sauvegarde ou contactez le responsable de la confidentialité.',busy:'Retrait en cours …',credentials:'Saisissez l’adresse e-mail et le mot de passe du compte.'}
 };
 function cloudConsentText(){return cloudConsentCopy[window.MVA_LOCALES?.getLanguage?.()]||cloudConsentCopy.de}
+const cloudConsentRpcPath='/rest/v1/rpc/mva_cloud_consent';
 function validCloudConsent(record){
- return record?.version===cloudConsentVersion&&record.status==='granted'&&typeof record.acceptedAt==='string'&&Number.isFinite(Date.parse(record.acceptedAt))&&!record.withdrawnAt;
+ return record?.version===cloudConsentVersion&&record.recordedVersion===cloudConsentVersion&&record.status==='granted'&&record.allowed===true&&typeof record.acceptedAt==='string'&&Number.isFinite(Date.parse(record.acceptedAt))&&!record.withdrawnAt;
 }
-async function cloudConsentRecord(session,record){
+async function cloudConsentRecord(session,action='status'){
  const t=cloudConsentText();
- if(!session?.userId||cloudSession!==session)throw Error(t.failed);
- const user=await cloudFetch('/auth/v1/user',{session,headers:{Authorization:'Bearer '+session.token},...(record?{method:'PUT',body:JSON.stringify({data:{[cloudConsentKey]:record}})}:{})});
- if(cloudSession!==session||user?.id!==session.userId)throw Error(t.failed);
- return user.user_metadata?.[cloudConsentKey];
+ if(!session?.userId||cloudSession!==session||!['status','grant','withdraw'].includes(action))throw Error(t.failed);
+ if(action==='grant'&&cloudConsentStoppedSessions.has(session))throw Error(t.failed);
+ const record=await cloudFetch(cloudConsentRpcPath,{session,method:'POST',headers:{Authorization:'Bearer '+session.token},body:JSON.stringify({p_action:action,p_version:cloudConsentVersion})});
+ if(cloudSession!==session||!record||record.version!==cloudConsentVersion||typeof record.allowed!=='boolean'||!['missing','granted','withdrawn'].includes(record.status))throw Error(t.failed);
+ return record;
 }
-async function storeCloudConsent(session,record){
- await cloudConsentRecord(session,record);
+async function storeCloudConsent(session){
+ const granted=await cloudConsentRecord(session,'grant');
  const saved=await cloudConsentRecord(session);
- if(!saved||Object.keys(record).some(k=>saved[k]!==record[k]))throw Error(cloudConsentText().failed);
+ if(!validCloudConsent(granted)||!validCloudConsent(saved)||saved.acceptedAt!==granted.acceptedAt)throw Error(cloudConsentText().failed);
  return saved;
 }
 async function revokeCloudConsentRecord(session){
- const previous=await cloudConsentRecord(session);
- const record={version:cloudConsentVersion,status:'withdrawn',acceptedAt:typeof previous?.acceptedAt==='string'?previous.acceptedAt:null,withdrawnAt:new Date().toISOString()};
- return storeCloudConsent(session,record);
+ const withdrawn=await cloudConsentRecord(session,'withdraw');
+ const saved=await cloudConsentRecord(session);
+ if(withdrawn.status!=='withdrawn'||withdrawn.allowed!==false||saved.status!=='withdrawn'||saved.allowed!==false||
+    typeof saved.withdrawnAt!=='string'||!Number.isFinite(Date.parse(saved.withdrawnAt))||saved.withdrawnAt!==withdrawn.withdrawnAt)throw Error(cloudConsentText().failed);
+ return saved;
 }
 async function withdrawCloudConsent(){
  if(cloudConsentWithdrawalPending||cloudLoginPending||localPrivacyResetRunning||mvaCommunityExit)return;
