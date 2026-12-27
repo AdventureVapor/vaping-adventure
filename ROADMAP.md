@@ -4,6 +4,7 @@
 - Preview-Repository bleibt privat; unveränderter Entwicklungsstand zusätzlich im privaten Archivzweig `archive/kontrolliert-vapen-2026-12-27` gesichert.
 - Kontrolliert Vapen ist bis zur schriftlichen Rechteklärung vom öffentlichen Release ausgeschlossen. Keine Übernahme von Programmtexten, Arbeitsblättern oder Modulen.
 - 1.4.1 wird schrittweise aus der Produktion aufgebaut: zuerst geprüfte Navigation und 3D-Icons für vorhandene Seiten; danach freigegebene Ansichten, Cloud-Funktionen, Nachrichten und Berichte. Education separat auf Rechte prüfen.
+- Topbar: größeres MVA-Logo, Website-Globus und integrierte Leitbildseite (DE/EN) gezielt aus der Preview übernommen; Live-Abnahme steht aus.
 - Registrierungssperre und Produktionskonfiguration bleiben unverändert. Kein Eingriff in Benutzer- oder Supabase-Daten.
 - Offen: Preview-Pages-Erreichbarkeit, Prüfung früherer öffentlicher Stände, tatsächliche Rechteinhaber und schriftliche Nutzungserlaubnis. Keine automatische Wiederveröffentlichung des privaten Repositorys.
 

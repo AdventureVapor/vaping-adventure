@@ -124,3 +124,54 @@
 /* Improve contrast of the overview hero button */
 .hero .btn{color:var(--green);background:#fff;border-color:#fff;font-weight:800}
 .hero .btn:hover{background:#edf3e9;border-color:#edf3e9}
+
+/* MVA 1.4.1 – approved header and mission page */
+.info-globe-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;height:36px;border-radius:8px;text-decoration:none}
+.info-globe-tile{display:grid;place-items:center;overflow:hidden;isolation:isolate;width:34px;height:34px;border-radius:8px;background:var(--green)}
+.info-globe-tile img{display:block;width:106%;height:106%;max-width:none;object-fit:contain;mix-blend-mode:screen}
+body[data-theme="midnight"] .info-globe-tile{background:#315c89}
+.info-globe-link:hover .info-globe-tile{filter:brightness(1.13)}
+.info-globe-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:650px){.info-globe-link{width:32px;height:32px}.info-globe-tile{width:30px;height:30px;border-radius:7px}.brand small{white-space:normal}}
+@media(max-width:380px){.info-globe-link{width:29px;height:29px}.info-globe-tile{width:27px;height:27px;border-radius:6px}}
+.mission-trigger{flex:0 0 auto;min-height:30px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--green);font-size:11px;font-weight:700;white-space:nowrap}
+.mission-trigger:hover,.mission-trigger.active{background:var(--lime);color:var(--ink);border-color:var(--green)}
+.mission-trigger:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app-mission{max-width:980px;margin:0 auto}
+.app-mission-heading{margin-bottom:20px}
+.app-mission-heading .heading{overflow-wrap:anywhere;line-height:1.2}
+.app-mission-intro{padding:clamp(16px,3vw,30px);border-left:4px solid var(--green);line-height:1.7;color:var(--ink)}
+.app-mission-intro p{margin:0 0 1em}
+.app-mission-intro p:last-child{margin-bottom:0}
+.app-mission-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.app-mission-principle{min-width:0;padding:20px;color:var(--ink)}
+.app-mission-principle h2{margin:0 0 10px;font-size:1.08rem;line-height:1.35;color:var(--green)}
+.app-mission-principle p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+.app-mission-principle:last-child{grid-column:1/-1}
+@media(max-width:850px){.app-mission-principles{grid-template-columns:1fr}}
+@media(max-width:650px){.mission-trigger{min-height:32px;padding:4px 5px;font-size:10px;max-width:65px;white-space:normal;line-height:1.1}.app-mission-principle{padding:16px}}
+.topbar{height:106px;min-height:106px;gap:12px;background:var(--paper)}
+.brand{gap:15px;min-width:0;padding:0;flex-shrink:1}
+.brand .mark{width:96px;height:96px;flex:0 0 96px;border-radius:0;background:transparent;overflow:visible;padding:0}
+.brand .mark img{width:100%;height:100%;object-fit:contain;padding:0;border-radius:0;filter:drop-shadow(0 2px 5px #00000029)}
+.brand small{font-size:10px;letter-spacing:1.25px;line-height:1.25}
+.shell{min-height:calc(100vh - 106px)}
+.topright{gap:12px;min-width:0;flex-shrink:0}
+@media (min-width:651px) and (max-width:900px){.topbar{padding:0 14px}.topright{gap:8px}.local{max-width:100px}.brand .mark{width:76px;height:76px;flex-basis:76px}.brand small{font-size:8px}}
+@media(max-width:650px){
+ .topbar{height:81px;min-height:81px;padding:5px 9px;gap:5px}
+ .brand{gap:5px;flex:0 1 auto}
+ .brand .mark{width:60px;height:60px;flex-basis:60px}
+ .brand small{font-size:6.5px;letter-spacing:.5px;white-space:normal}
+ .topright{gap:4px;flex:0 0 auto}
+ .topbar .local{display:none}
+ .language-switch{width:34px;min-width:34px;min-height:32px;height:32px;padding:4px;gap:0;overflow:hidden}
+ .language-switch span{display:none}
+ .language-flag{width:20px;height:14px;min-width:20px;flex-basis:20px}
+ .help-trigger{width:32px;height:32px;min-width:32px;justify-content:center;padding:2px;gap:0}
+ .help-trigger b{display:none}
+ .help-trigger span{width:25px;height:25px;font-size:15px}
+ .profile-trigger{width:32px;height:32px}
+ .shell{min-height:calc(100vh - 149px)}
+}
+@media(max-width:380px){.brand .mark{width:56px;height:56px;flex-basis:56px}.brand>span:last-child{display:none}.topright{gap:3px}}

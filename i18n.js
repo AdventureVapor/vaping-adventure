@@ -1,5 +1,30 @@
 "use strict";
 (() => {
+  const missionPairs = {
+  "Leitbild": "Our principles",
+  "MVA-Infoseite öffnen": "Open MVA information page",
+  "DEIN PRIVATES TAGEBUCH": "YOUR PRIVATE DIARY",
+  "UNSER LEITBILD": "OUR PRINCIPLES",
+  "Aufklären, nicht verteufeln – und nichts schönreden.": "Inform, don’t condemn—and don’t sugar-coat.",
+  "Menschen erleben Vapen, Rauchen und andere Genussmittel unterschiedlich. Manche empfinden sie als angenehm, entspannend oder sozial; zugleich können sie gesundheitliche, psychische, soziale und finanzielle Nachteile mit sich bringen. MVA möchte beide Seiten sichtbar machen: sachlich, verständlich und ohne Beschämung.": "People have different experiences with vaping, smoking and other substances used for enjoyment. Some find them pleasant, relaxing or social; at the same time, they can involve health, mental, social and financial downsides. MVA aims to show both sides clearly, in plain language and without shaming anyone.",
+  "Persönliche Erfahrungen und wissenschaftliche Erkenntnisse sind nicht dasselbe. Wir wollen sie kenntlich machen und Quellen nachvollziehbar darstellen. Eine angenehme Erfahrung hebt Risiken nicht auf; eine ehrliche Darstellung von Risiken bedeutet nicht, Menschen zu verurteilen. Die Seiten müssen nicht gleich schwer wiegen.": "Personal experience and scientific findings are not the same. We want to distinguish them and make sources easy to follow. A pleasant experience does not remove risks; an honest account of risks does not mean judging people. The two sides do not have to carry equal weight.",
+  "MVA unterstützt Menschen dabei, ihren Konsum besser zu verstehen, eigene Entscheidungen zu treffen und bei Bedarf Veränderungen anzugehen. Wir wollen weder zum Konsum drängen noch so tun, als gäbe es für alle dieselbe Lösung.": "MVA helps people understand their use, make their own decisions and work towards change if they want to. We do not encourage consumption or pretend that one solution fits everyone.",
+  "Respekt statt Scham": "Respect, not shame",
+  "Wir sprechen über Verhalten und Folgen, nicht abwertend über Menschen.": "We talk about actions and consequences without putting people down.",
+  "Erfahrung plus Einordnung": "Experience with context",
+  "Erlebte Vorteile dürfen benannt werden. Risiken und Unsicherheiten ebenso.": "People can describe benefits they have experienced, as well as risks and uncertainties.",
+  "Selbstbestimmung": "Self-determination",
+  "Wir geben Orientierung, ohne Entscheidungen vorzuschreiben. Jeder Mensch hat das Recht, eigene informierte Entscheidungen zu treffen, persönliche Grenzen zu setzen und Unterstützung anzunehmen oder abzulehnen.": "We offer guidance without dictating decisions. Everyone has the right to make informed choices, set personal boundaries and accept or decline support.",
+  "Gleichberechtigung und Teilhabe": "Equality and participation",
+  "Alle Menschen verdienen gleiche Rechte, Chancen und Respekt – unabhängig von Herkunft, Geschlecht, Identität, Behinderung, Religion, sozialer Lage oder Konsumerfahrungen. Wir möchten Barrieren abbauen und erwachsenen Menschen einen möglichst zugänglichen, kostenlosen Zugang zu Wissen und Austausch ermöglichen.": "Everyone deserves equal rights, opportunities and respect, regardless of origin, gender, identity, disability, religion, social circumstances or substance use experiences. We aim to reduce barriers and give adults accessible, free access to knowledge and dialogue.",
+  "Solidarität und Zusammenhalt": "Solidarity and cohesion",
+  "Wir fördern gegenseitige Unterstützung, respektvollen Austausch und Verständnis füreinander. Niemand soll wegen seiner Erfahrungen oder Schwierigkeiten ausgegrenzt werden. Gemeinsam können wir voneinander lernen, ohne Druck auf andere auszuüben.": "We encourage mutual support, respectful dialogue and understanding. Nobody should be excluded because of their experiences or difficulties. We can learn from each other without putting pressure on others.",
+  "Schutz und Antidiskriminierung": "Protection and anti-discrimination",
+  "Wir treten Diskriminierung, Stigmatisierung, Hass und Belästigung entgegen. Wir setzen uns für einen respektvollen Umgang, den Schutz persönlicher Daten und die Grenzen anderer ein. Jugendschutz und die Gesundheit aller Menschen sind uns wichtig.": "We oppose discrimination, stigma, hate and harassment. We stand for respectful conduct, protection of personal data and respect for others’ boundaries. Protecting young people and everyone’s health matters to us.",
+  "Offenheit und gemeinsames Lernen": "Openness and shared learning",
+  "Wir veröffentlichen den MVA-eigenen Quellcode unter MIT-Lizenz, damit andere ihn prüfen, nutzen und weiterentwickeln können. Drittinhalte bleiben davon ausgenommen; Änderungen am offiziellen Projekt werden weiterhin von Patrick bzw. berechtigten Mitwirkenden verwaltet.": "We publish MVA’s own source code under the MIT License so others can inspect, use and build on it. Third-party materials remain excluded; changes to the official project are managed by Patrick and authorized contributors."
+};
+  const missionReverse = Object.fromEntries(Object.entries(missionPairs).map(([de,en])=>[en,de]));
   const pairs = {
     "ADVENTURE · DEIN PRIVATES TAGEBUCH":"ADVENTURE · YOUR PRIVATE DIARY",
     "Nur auf diesem Gerät":"On this device only",
@@ -271,6 +296,9 @@
   const reverseKeys = Object.keys(reverse).sort((a,b)=>b.length-a.length);
 
   function translateText(value, targetLanguage) {
+    const exact = targetLanguage === 'en' ? missionPairs : missionReverse;
+    if (Object.hasOwn(exact,value)) return exact[value];
+    if (Object.hasOwn(targetLanguage === 'en' ? missionReverse : missionPairs,value)) return value;
     const dictionary = targetLanguage === "en" ? pairs : reverse;
     const ordered = targetLanguage === "en" ? keys : reverseKeys;
     let output = value;
