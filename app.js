@@ -868,39 +868,48 @@ function accountConfirmations(metadata){
  const saved=metadata?.mva_legal_v1;
  return Object.fromEntries(accountDocuments.map(([key,,version])=>[key,[saved?.[key],registration?.[key]].find(r=>currentAccountAck(r,version))]));
 }
-function requestAccountConfirmations(missing,t){
- const dialog=document.createElement('dialog');
+function requestAccountConfirmations(missing,t,needsCloudConsent=false){
+ const dialog=document.createElement('dialog'),c=cloudConsentText();
  dialog.className='account-confirmations';
  dialog.setAttribute('aria-labelledby','account-legal-title');
- dialog.innerHTML='<form><h2 id="account-legal-title">'+t[0]+'</h2><p>'+t[1]+'</p>'+
+ dialog.innerHTML='<form><h2 id="account-legal-title">'+(missing.length?t[0]:c.title)+'</h2>'+(missing.length?'<p>'+t[1]+'</p>':'')+
  missing.map(([key,url,version])=>'<div><label><input type="checkbox" required name="'+key+'"> '+t[2+accountDocuments.findIndex(d=>d[0]===key)]+'</label><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+t[10]+' · '+version+' ↗</a></div>').join('')+
- '<footer><button type="button" class="btn">'+t[6]+'</button><button type="submit" class="btn primary">'+t[5]+'</button></footer></form>';
+ (needsCloudConsent?'<div role="group" aria-labelledby="cloud-consent-heading">'+(missing.length?'<h3 id="cloud-consent-heading">'+c.title+'</h3>':'<span id="cloud-consent-heading" hidden>'+c.title+'</span>')+'<p>'+c.intro+'</p><p><a href="datenschutz.html" target="_blank" rel="noopener noreferrer">'+c.privacy+' ↗</a></p><label><input type="checkbox" name="cloud-consent" required> '+c.check+'</label></div>':'')+
+ '<footer><button type="button" class="btn">'+(needsCloudConsent?c.decline:t[6])+'</button><button type="submit" class="btn primary">'+(needsCloudConsent?c.accept:t[5])+'</button></footer></form>';
  document.body.append(dialog);
  return new Promise(resolve=>{
   const form=dialog.querySelector('form');
   dialog.addEventListener('close',()=>{dialog.remove();resolve(dialog.returnValue==='confirmed')},{once:true});
   form.querySelector('button').onclick=()=>dialog.close('cancel');
-  form.onsubmit=e=>{e.preventDefault();if(form.reportValidity())dialog.close('confirmed')};
+  form.onsubmit=e=>{e.preventDefault();if(form.reportValidity()&&(!needsCloudConsent||form.querySelector('[name="cloud-consent"]').checked))dialog.close('confirmed')};
   dialog.showModal();
  });
 }
 async function confirmAccountDocuments(session){
- const t=accountLegalText[window.MVA_LOCALES?.getLanguage()]||accountLegalText.de;
+ const t=accountLegalText[window.MVA_LOCALES?.getLanguage()]||accountLegalText.de,c=cloudConsentText();
  const read=async data=>{
   const user=await cloudFetch('/auth/v1/user',{session,headers:{Authorization:'Bearer '+session.token},...(data?{method:'PUT',body:JSON.stringify({data:{mva_legal_v1:data}})}:{})});
   if(session!==cloudSession||!session.userId||user.id!==session.userId)throw Error(t[9]);
-  return accountConfirmations(user.user_metadata);
+  return {documents:accountConfirmations(user.user_metadata),consent:user.user_metadata?.[cloudConsentKey]};
  };
- const existing=await read();
+ const initial=await read(),existing=initial.documents;
  const missing=accountDocuments.filter(([key])=>!existing[key]);
- if(!missing.length)return;
- if(!await requestAccountConfirmations(missing,t))throw Error(t[8]);
+ const needsCloudConsent=!validCloudConsent(initial.consent);
+ if(!missing.length&&!needsCloudConsent)return;
+ if(!await requestAccountConfirmations(missing,t,needsCloudConsent))throw Error(needsCloudConsent?c.denied:t[8]);
  if(session!==cloudSession)throw Error(t[9]);
  const acceptedAt=new Date().toISOString();
- const next={...existing};
- for(const [key,,version] of missing)next[key]={accepted:true,version,acceptedAt};
- const saved=await read(next);
- if(accountDocuments.some(([key])=>saved[key]?.acceptedAt!==next[key].acceptedAt))throw Error(t[9]);
+ if(missing.length){
+  const next={...existing};
+  for(const [key,,version] of missing)next[key]={accepted:true,version,acceptedAt};
+  await read(next);
+  const saved=(await read()).documents;
+  if(accountDocuments.some(([key])=>saved[key]?.acceptedAt!==next[key].acceptedAt))throw Error(t[9]);
+ }
+ if(needsCloudConsent){
+  const record={version:cloudConsentVersion,status:'granted',acceptedAt,withdrawnAt:null};
+  if(!validCloudConsent(await storeCloudConsent(session,record)))throw Error(c.failed);
+ }else if(!validCloudConsent(await cloudConsentRecord(session)))throw Error(c.failed);
 }
 const cloudConsentVersion='2026-12-27-v1';
 const cloudConsentKey='mva_cloud_consent_v1';
@@ -927,27 +936,6 @@ async function storeCloudConsent(session,record){
  const saved=await cloudConsentRecord(session);
  if(!saved||Object.keys(record).some(k=>saved[k]!==record[k]))throw Error(cloudConsentText().failed);
  return saved;
-}
-function requestCloudConsent(t){
- const dialog=document.createElement('dialog');
- dialog.className='account-confirmations';
- dialog.setAttribute('aria-labelledby','cloud-consent-title');
- dialog.innerHTML='<form><h2 id="cloud-consent-title">'+t.title+'</h2><p>'+t.intro+'</p><p><a href="datenschutz.html" target="_blank" rel="noopener noreferrer">'+t.privacy+' ↗</a></p><div><label><input type="checkbox" required name="cloud-consent"> '+t.check+'</label></div><footer><button type="button" class="btn">'+t.decline+'</button><button type="submit" class="btn primary">'+t.accept+'</button></footer></form>';
- document.body.append(dialog);
- return new Promise(resolve=>{
-  const form=dialog.querySelector('form');
-  dialog.addEventListener('close',()=>{dialog.remove();resolve(dialog.returnValue==='confirmed')},{once:true});
-  form.querySelector('button').onclick=()=>dialog.close('decline');
-  form.onsubmit=e=>{e.preventDefault();if(form.reportValidity())dialog.close('confirmed')};
-  dialog.showModal();
- });
-}
-async function confirmCloudConsent(session){
- const t=cloudConsentText();
- if(validCloudConsent(await cloudConsentRecord(session)))return;
- if(!await requestCloudConsent(t))throw Error(t.denied);
- const record={version:cloudConsentVersion,status:'granted',acceptedAt:new Date().toISOString(),withdrawnAt:null};
- if(!validCloudConsent(await storeCloudConsent(session,record)))throw Error(t.failed);
 }
 async function revokeCloudConsentRecord(session){
  const previous=await cloudConsentRecord(session);
@@ -1012,7 +1000,6 @@ async function cloudLogin(signup){
   }else{clearCloudMediaAccess();cloudSession=await cloudAuth(email,password);}
   requireCompatibleCloudStorage(cloudSession.legacyWritesBlocked,cloudSession.previewRuntime);
   await confirmAccountDocuments(cloudSession);
-  await confirmCloudConsent(cloudSession);
   cloudPassword=password;
   let box=await cloudRead();
   if(cloudSession.previewRuntime){
