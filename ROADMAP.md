@@ -1,5 +1,9 @@
 # Vaping Adventure – Roadmap
 
+## Pflanzenwissen – unabhängiger Katalog (29.12.2026)
+- Erste 7 eigenständig recherchierte Einträge: gerätespezifische Herstellerangaben, separate traditionelle Arzneimittelanwendungen, Quellen und Wissensgrenzen, DE/EN/FR. Alte 85er-Quelltabelle bleibt privat archiviert; weitere Einträge erst nach Recherche. Keine Kontodaten oder Datenbankänderungen.
+
+
 ## Alpha 1.4.1 – gebündelter Release (29.12.2026)
 - Bereinigter Preview-Live-Stand als zusammenhängender Produktionskandidat; Dokumentationskonto: Anmeldung, Tagebuch, Geräte, Sorten und Fotos vom Betreiber bestätigt.
 - Kontrolliert Vapen sowie externe Lernmaterialien mit ungeklärten Rechten nicht im aktuellen Release. Produktionskonfiguration, Kontaktformular und Zähler bleiben erhalten.

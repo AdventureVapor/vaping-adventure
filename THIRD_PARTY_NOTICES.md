@@ -12,3 +12,5 @@ Those materials remain subject to their respective rights and terms. Their inclu
 
 
 The current production release and separate live preview do not distribute the external educational exhibition, PDF, plant-source catalogue, or course modules under review. Existing stored user records are not altered.
+
+MVA Plant Reference (29 December 2026): the historical external plant table remains excluded. The new reference contains independently written summaries and factual, device-specific settings attributed to the manufacturer, with links to EMA herbal medicinal-product assessments. It does not reproduce the archived catalogue or grant rights to the linked documents.
