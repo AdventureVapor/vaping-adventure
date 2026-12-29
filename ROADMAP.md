@@ -1,5 +1,11 @@
 # Vaping Adventure – Roadmap
 
+## Alpha 1.4.1 – gebündelter Release (29.12.2026)
+- Bereinigter Preview-Live-Stand als zusammenhängender Produktionskandidat; Dokumentationskonto: Anmeldung, Tagebuch, Geräte, Sorten und Fotos vom Betreiber bestätigt.
+- Kontrolliert Vapen sowie externe Lernmaterialien mit ungeklärten Rechten nicht im aktuellen Release. Produktionskonfiguration, Kontaktformular und Zähler bleiben erhalten.
+- Registrierung bleibt geschlossen; keine Datenbankmigration und keine Änderung bestehender Kontodaten. Allgemeine Freigaben bleiben an bestehende serverseitige Kontoberechtigungen gebunden. Produktions-Abnahme nach Deployment.
+
+
 ## Sonderarbeitspaket 27.12.2026 – Urheberrecht und gestaffelter Release
 - Preview-Repository bleibt privat; unveränderter Entwicklungsstand zusätzlich im privaten Archivzweig `archive/kontrolliert-vapen-2026-12-27` gesichert.
 - Kontrolliert Vapen ist bis zur schriftlichen Rechteklärung vom öffentlichen Release ausgeschlossen. Keine Übernahme von Programmtexten, Arbeitsblättern oder Modulen.

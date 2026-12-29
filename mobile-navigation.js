@@ -1,11 +1,11 @@
-/* Production: fixed mobile navigation with native horizontal scrolling. */
+/* Normal Preview: fixed mobile navigation with native horizontal scrolling. */
 (function(){
  'use strict';
  const nav=document.querySelector('[data-mobile-navigation]');
  if(!nav)return;
  const track=nav.querySelector('.mobile-nav-track'),previous=nav.querySelector('[data-mobile-nav-prev]'),next=nav.querySelector('[data-mobile-nav-next]');
  if(!track||!previous||!next)return;
- const items=[...track.querySelectorAll('button[data-page],a[href]')];
+ const items=[...track.querySelectorAll('button[data-page]')];
  if(!items.length)return;
  let lastActive=null,lastTrackWidth=0;
  const maximum=()=>Math.max(0,track.scrollWidth-track.clientWidth);
@@ -52,7 +52,7 @@
  previous.addEventListener('click',()=>step(-1));
  next.addEventListener('click',()=>step(1));
  track.addEventListener('scroll',refresh,{passive:true});
- track.addEventListener('focusin',event=>{const item=event.target.closest('button[data-page],a[href]');if(item&&track.contains(item))reveal(item)});
+ track.addEventListener('focusin',event=>{const item=event.target.closest('button[data-page]');if(item&&track.contains(item))reveal(item)});
  window.addEventListener('resize',layout,{passive:true});
  if(typeof ResizeObserver==='function')new ResizeObserver(layout).observe(track);
  if(typeof MutationObserver==='function')new MutationObserver(syncActive).observe(track,{subtree:true,attributes:true,attributeFilter:['class']});
