@@ -1217,7 +1217,7 @@ async function switchLocal(){
  return true;
  }finally{mvaCommunityFinishExit(transition)}
 }
-function updateNav(){document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.querySelector('#diary-count').textContent=db.entries.length;setCloudStatus(storageMode==='cloud'?`Verschlüsselte Cloud · ${cloudSession?.email||''}`:'Nur auf diesem Gerät');updateProfile();mvaCommunityNavigation()}
+function updateNav(){document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.querySelector('#diary-count').textContent=db.entries.length;setCloudStatus(storageMode==='cloud'?`Verschlüsselte Cloud · ${cloudSession?.email||''}`:'Nur auf diesem Gerät');updateProfile();mvaCommunityNavigation();window.MVAPageStats?.nav(storageMode==='cloud'?cloudSession:null,page)}
 function updateProfile(){
  const trigger=$('#profile-trigger'),menu=$('#profile-menu'),initial=$('#profile-initial');
  if(!trigger||!menu||!initial)return;
@@ -1228,7 +1228,7 @@ function updateProfile(){
  window.MVACommunityAccount?.refreshHeader?.(active?cloudSession:null);
  trigger.setAttribute('aria-label',active?'Profil von '+name+' öffnen':'Profilmenü öffnen');
  menu.innerHTML=active
-  ? `<h3 class="profile-title">Dein Profil</h3><div class="profile-name">${esc(name)}</div><div class="profile-email">${esc(email)}</div><div class="profile-state"><i></i> Verschlüsselte Cloud aktiv</div><div class="profile-actions"><button class="btn primary" data-profile-action="settings">⚙ Einstellungen öffnen</button><button class="btn soft" data-profile-action="backup">Speicher & Backup öffnen →</button><button class="btn" data-profile-action="logout">Abmelden</button></div>`
+  ? `<h3 class="profile-title">Dein Profil</h3><div class="profile-name">${esc(name)}</div><div class="profile-email">${esc(email)}</div><div class="profile-state"><i></i> Verschlüsselte Cloud aktiv</div><div class="profile-actions"><button class="btn primary" data-profile-action="settings">⚙ Einstellungen öffnen</button><button class="btn soft" data-profile-action="backup">Speicher & Backup öffnen →</button>${window.MVAPageStats?.permitted(cloudSession)?'<button class="btn soft" data-profile-action="operatorStats">▥ '+window.MVAPageStats.title()+'</button>':''}<button class="btn" data-profile-action="logout">Abmelden</button></div>`
   : `<h3 class="profile-title">Dein Profil</h3><div class="profile-name">Gastmodus</div><div class="profile-email">Du bist aktuell nicht mit einem Cloud-Konto angemeldet.</div><div class="profile-state"><i></i> Nur auf diesem Gerät gespeichert</div><div class="profile-actions"><button class="btn primary" data-profile-action="settings">⚙ Einstellungen öffnen</button><button class="btn soft" data-profile-action="backup">Cloud-Konto verbinden →</button></div>`;
 }
 async function logoutProfile(){
@@ -1326,6 +1326,7 @@ document.addEventListener('click',e=>{
   $('#profile-trigger')?.setAttribute('aria-expanded','false');
   if(action.dataset.profileAction==='settings')go('settings');
   if(action.dataset.profileAction==='backup')go('backup');
+  if(action.dataset.profileAction==='operatorStats'&&window.MVAPageStats?.permitted(cloudSession))go('operatorStats');
   if(action.dataset.profileAction==='logout')logoutProfile();
   return;
  }
@@ -1386,7 +1387,8 @@ function privateReportsPage(v){
 }
 
 function legalPage(v){window.MVAAppLegal.mount(v,page);}
-function render(){mvaCommunityReset();updateNav();if(page!=='home')document.getElementById('app-overview-counter-footer')?.replaceChildren();let v=$('#view');v.className='main';({home:home,diary:diary,strains:strains,devices:devices,gallery:gallery,quests:quests,plantCatalog:plantCatalog,learn:learn,settings:settings,backup:backup,more:more,guestbook:guestbook,forum:forumPage,community:communityPage,privateReports:privateReportsPage,contact:contact,links:linksPage,mission:missionPage,impressum:legalPage,datenschutz:legalPage,datensicherheit:legalPage,agb:legalPage}[page]||home)(v);ensureSupportFooter(v);}
+function operatorStatsPage(v){const session=cloudSession;window.MVAPageStats?.mount(v,session,environment=>cloudFetch('/rest/v1/rpc/mva_operator_page_views',{session,method:'POST',headers:{Authorization:'Bearer '+session.token},body:JSON.stringify({p_environment:environment})}),()=>page==='operatorStats'&&storageMode==='cloud'&&cloudSession===session&&window.MVAPageStats?.permitted(session));}
+function render(){if(page==='operatorStats'&&!window.MVAPageStats?.permitted(storageMode==='cloud'?cloudSession:null))page='home';window.MVAPageStats?.record(page);mvaCommunityReset();updateNav();if(page!=='home')document.getElementById('app-overview-counter-footer')?.replaceChildren();let v=$('#view');v.className='main';({home:home,diary:diary,strains:strains,devices:devices,gallery:gallery,quests:quests,plantCatalog:plantCatalog,learn:learn,settings:settings,backup:backup,more:more,guestbook:guestbook,forum:forumPage,community:communityPage,privateReports:privateReportsPage,contact:contact,links:linksPage,operatorStats:operatorStatsPage,mission:missionPage,impressum:legalPage,datenschutz:legalPage,datensicherheit:legalPage,agb:legalPage}[page]||home)(v);ensureSupportFooter(v);}
 
 
 const FORUM_CATEGORIES=[{id:'general',de:'Allgemeines',en:'General',fr:'Général'},{id:'devices',de:'Vaporizer & Geräte',en:'Vaporizers & devices',fr:'Vaporisateurs et appareils'},{id:'exchange',de:'Erfahrungen & Austausch',en:'Experiences & exchange',fr:'Expériences et échanges'}];

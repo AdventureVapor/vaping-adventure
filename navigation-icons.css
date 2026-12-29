@@ -52,3 +52,12 @@ body .more-link:is([data-page="home"],[data-page="diary"],[data-page="privateRep
   background:transparent url("Bilder/mva-nav-icons.webp") var(--mva-nav-x) var(--mva-nav-y)/300% 600% no-repeat;
  }
 }
+
+/* Private operator statistics */
+.mva-stats-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.mva-stats-table{width:100%;border-collapse:collapse;table-layout:auto}
+.mva-stats-table th,.mva-stats-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.mva-stats-table th:last-child,.mva-stats-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.mva-stats-icon{display:inline-block;width:40px;height:30px;background:transparent url("Bilder/mva-nav-icons.webp") var(--mva-nav-x) var(--mva-nav-y)/300% 600% no-repeat;vertical-align:middle}
+.mva-stats-icon[data-nav-icon="more"]{background:none;text-align:center;font-size:26px;line-height:30px}
+.mva-stats-card{overflow-x:auto}
