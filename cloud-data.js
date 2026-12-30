@@ -128,6 +128,16 @@
         throw error;
       }
     }
+    async function initializeStorage(legacyPayload,snapshot){
+      const codec=window.MVACloudMigrationCodec;
+      if(!codec||legacyPayload?.v!==2||legacyPayload?.envelope?.v!==1)throw Error("Verschlüsselter Schlüsselumschlag fehlt.");
+      const groups=codec.split(snapshot);
+      const prepared=await Promise.all(TYPES.map(async type=>({p_data_type:type,p_expected_revision:0,p_payload:await seal(type,groups[type],1)})));
+      const rows=await request("/rest/v1/rpc/mva_initialize_group_storage",{method:"POST",body:JSON.stringify({p_legacy:legacyPayload,p_groups:prepared})});
+      if(!Array.isArray(rows)||rows.length!==TYPES.length||TYPES.some(type=>rows.filter(row=>row.data_type===type&&Number(row.revision)===1).length!==1))
+        throw Error("Die vollständige Einrichtung der Datengruppen wurde nicht bestätigt.");
+      return rows;
+    }
     async function writeBatch(changes){
       if(!Array.isArray(changes)||changes.length<1||changes.length>TYPES.length)throw Error("Für den atomaren Gruppenschreibvorgang wird eine gültige Änderungsliste benötigt.");
       const seen=new Set();
@@ -290,7 +300,7 @@
       }
       return Object.freeze({initial,save,assertCurrent});
     }
-    return Object.freeze({types:TYPES,read,readAll,write,sync,writeBatch,openRuntime});
+    return Object.freeze({types:TYPES,read,readAll,write,sync,writeBatch,initializeStorage,openRuntime});
   }
   window.MVAEncryptedData={create:make,types:TYPES,transitionStop};
 })();

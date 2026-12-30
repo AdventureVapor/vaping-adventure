@@ -809,6 +809,30 @@ async function confirmAccountDocuments(session){
  const saved=await read(next);
  if(accountDocuments.some(([key])=>saved[key]?.acceptedAt!==next[key].acceptedAt))throw Error(t[9]);
 }
+async function initializeNewCloudAccount(password){
+ const session=cloudSession;
+ const codec=window.MVACloudMigrationCodec;
+ if(!codec)throw Error('Das Cloud-Modul wurde nicht geladen.');
+ if(!confirm('Neues Cloud-Konto mit dem neuen Speichersystem einrichten? Deine Daten in diesem Browser bleiben unverändert. Bei Bedarf kannst du sie später über eine JSON-Sicherung übernehmen.'))return false;
+ const snapshot=codec.join(codec.split(emptyDb()));
+ const recovery=await createCloudEnvelope(password);
+ const encrypted=await encryptCloud(snapshot);
+ let rpcError=null;
+ try{await createCloudDataAccess().initializeStorage(encrypted,snapshot)}catch(error){rpcError=error}
+ // Even if the RPC response was lost, never repeat a write. Verify the committed state.
+ const checked=await cloudRead(session).catch(error=>{throw rpcError||error});
+ if(!checked||!cloudSnapshotsEqual(checked,encrypted))throw rpcError||Error('Die Einrichtung wurde nicht bestätigt. Bitte erneut anmelden.');
+ const confirmed=await cloudAuth(session.email,password);
+ if(cloudSession!==session||confirmed.userId!==session.userId||!confirmed.previewRuntime||!confirmed.legacyWritesBlocked)
+  throw Error('Neuer Cloud-Speicher nicht bestätigt. Bitte erneut anmelden.');
+ Object.assign(session,confirmed);
+ const runtime=await openPreviewCloudRuntime(checked);
+ if(!cloudSnapshotsEqual(runtime.initial,snapshot))throw Error('Cloud-Datengruppen stimmen nicht überein. Lokale Daten bleiben erhalten.');
+ cloudRuntime=runtime;db=runtime.initial;storageMode='cloud';cloudSaveRevision=cloudSavedRevision=0;
+ $('#modal-root').innerHTML='';if($('#cloud-pass'))$('#cloud-pass').value='';
+ render();toast('Neues Cloud-Konto mit sieben verschlüsselten Datengruppen eingerichtet.');showRecoveryCode(recovery);
+ return true;
+}
 async function cloudLogin(signup){
  if(localPrivacyResetRunning||cloudLoginPending||storageMode==='cloud')return;
  let email=authEmail(),password=$('#cloud-pass')?.value;
@@ -863,6 +887,12 @@ async function cloudLogin(signup){
      $('#modal-root').innerHTML='';if($('#cloud-pass'))$('#cloud-pass').value='';render();showLoginAnimation();toast('Cloud-Spielstand geladen');
     }
    });
+  }else if(!diaryQA&&!combinedPreview){
+   if(location.origin!=='https://adventurevapor.github.io'||!['/vaping-adventure/','/vaping-adventure/index.html'].includes(location.pathname))
+    throw Error('Die Einrichtung des neuen Cloud-Speichers ist an diesem Standort noch nicht freigegeben.');
+   if(!await initializeNewCloudAccount(password)){
+    clearCloudMediaAccess();cloudSession=null;cloudKey=null;cloudSalt=null;cloudEnvelope=null;cloudPassword='';storageMode='local';db=localDb;render();
+   }
   }else{
    if(!confirm('Dein Cloud-Konto ist noch leer. Soll der lokale Spielstand jetzt verschlüsselt hochgeladen werden?\\n\\n'+localDb.entries.length+' Einträge · '+localDb.devices.length+' Geräte · '+localDb.strains.length+' Sorten · '+localDb.photos.length+' Fotos')){
     clearCloudMediaAccess();cloudSession=null;cloudKey=null;cloudSalt=null;cloudEnvelope=null;cloudPassword='';storageMode='local';db=localDb;render();return;
