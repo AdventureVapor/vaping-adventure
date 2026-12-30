@@ -1282,8 +1282,30 @@ const THEME_OPTIONS=[
  {id:"desert",name:"Desert",desc:"Natürliches Sandbeige, Lehm und dunkles Ocker",swatches:["#f4eee2","#fffaf0","#8c6035"]},
  {id:"aurora",name:"Aurora",desc:"Nordlicht-inspiriertes Petrol mit Mint-Akzent",swatches:["#e8f3f0","#f8fcfa","#176b61"]}
 ];
+// Cloud profile preferences are independent of encrypted diary records.
+const themeProfilePath=session=>'/rest/v1/mva_theme_profiles?user_id=eq.'+encodeURIComponent(session.userId);
+const themeProfileRemote={
+ async read(session){
+  const result=await cloudFetch(themeProfilePath(session)+'&select=config,theme,revision',{session,method:'GET',headers:{Authorization:'Bearer '+session.token}});
+  if(!Array.isArray(result)||result.length>1)throw Error('Ungültiges Design-Profil.');
+  return result[0]||null;
+ },
+ async save(session,config,theme,revision){
+  const headers={Authorization:'Bearer '+session.token,Prefer:'return=representation'};
+  const conflict=()=>Object.assign(Error('Design-Profil wurde auf einem anderen Gerät geändert. Bitte erneut öffnen.'),{code:'theme_conflict'});
+  let result;
+  if(!revision){
+   try{result=await cloudFetch('/rest/v1/mva_theme_profiles?select=config,theme,revision',{session,method:'POST',headers,body:JSON.stringify({user_id:session.userId,config,theme,revision:1})})}catch(e){if(e.status===409||e.code==='23505')throw conflict();throw e}
+  }else{
+   result=await cloudFetch(themeProfilePath(session)+'&revision=eq.'+revision+'&select=config,theme,revision',{session,method:'PATCH',headers,body:JSON.stringify({config,theme,revision:revision+1})});
+  }
+  if(!Array.isArray(result)||result.length!==1)throw conflict();
+  return result[0];
+ }
+};
+const dynamicThemes=window.MVADynamicThemes.create(THEME_OPTIONS,()=>applyTheme(),themeProfileRemote);
 function applyTheme(){
- const saved=localStorage.getItem(THEME_KEY)||"classic";
+ const saved=dynamicThemes.current()||"classic";
  const theme=THEME_OPTIONS.some(t=>t.id===saved)?saved:"classic";
  document.body.dataset.theme=theme;
  const button=$("#theme-switch");
@@ -1293,20 +1315,21 @@ function applyTheme(){
   b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));
   const status=b.querySelector(".theme-choice-status");if(status)status.textContent=active?"Aktiv":"Auswählen";
  });
+ dynamicThemes.status();
 }
 function openThemePicker(){
  let picker=$("#theme-picker");
  if(!picker){
   picker=document.createElement("div");picker.id="theme-picker";picker.className="theme-picker";
-  picker.innerHTML=`<div class="theme-picker-backdrop" data-theme-close></div><section class="theme-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-picker-title"><div class="theme-picker-head"><div><span class="eyebrow">PERSONALISIERE DEIN ABENTEUER</span><h2 id="theme-picker-title">Design auswählen</h2><p>Wähle das Aussehen deiner persönlichen Vaping-Seite.</p></div><button class="theme-picker-close" type="button" data-theme-close aria-label="Schließen">×</button></div><div class="theme-choice-grid">${THEME_OPTIONS.map(t=>`<button type="button" class="theme-choice" data-theme-choice="${t.id}" style="--choice-accent:${t.swatches[2]}" aria-pressed="false"><span class="theme-mini" data-mini-theme="${t.id}" style="--mini-bg:${t.swatches[0]};--mini-paper:${t.swatches[1]};--mini-accent:${t.swatches[2]}"><i></i><i></i><i></i></span><span class="theme-choice-copy"><b>${t.name}</b><small>${t.desc}</small></span><span class="theme-choice-status">Auswählen</span></button>`).join("")}</div><p class="theme-picker-note">Deine Auswahl wird auf diesem Gerät gespeichert.</p></section>`;
+  picker.innerHTML=`<div class="theme-picker-backdrop" data-theme-close></div><section class="theme-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-picker-title"><div class="theme-picker-head"><div><span class="eyebrow">PERSONALISIERE DEIN ABENTEUER</span><h2 id="theme-picker-title">Design auswählen</h2><p>Wähle das Aussehen deiner persönlichen Vaping-Seite.</p></div><button class="theme-picker-close" type="button" data-theme-close aria-label="Schließen">×</button></div><details class="theme-picker-dynamic"><summary>Dynamic Design Modes</summary><div class="dynamic-theme-panel" id="picker-dynamic-themes"></div></details><div class="theme-choice-grid">${THEME_OPTIONS.map(t=>`<button type="button" class="theme-choice" data-theme-choice="${t.id}" style="--choice-accent:${t.swatches[2]}" aria-pressed="false"><span class="theme-mini" data-mini-theme="${t.id}" style="--mini-bg:${t.swatches[0]};--mini-paper:${t.swatches[1]};--mini-accent:${t.swatches[2]}"><i></i><i></i><i></i></span><span class="theme-choice-copy"><b>${t.name}</b><small>${t.desc}</small></span><span class="theme-choice-status">Auswählen</span></button>`).join("")}</div><p class="theme-picker-note">Eine manuelle Auswahl aktiviert das feste Design und wird bei Anmeldung im Cloud-Profil gespeichert.</p></section>`;
   document.body.appendChild(picker);
  }
- picker.classList.add("open");applyTheme();
+ picker.classList.add("open");dynamicThemes.mount(picker.querySelector("#picker-dynamic-themes"),window.MVA_LOCALES?.getLanguage?.()||"de");applyTheme();
 }
 document.addEventListener("click",e=>{
  if(e.target.closest("[data-theme-picker]")){openThemePicker();return;}
  const choice=e.target.closest("[data-theme-choice]");
- if(choice){localStorage.setItem(THEME_KEY,choice.dataset.themeChoice);applyTheme();return;}
+ if(choice){choice.disabled=true;dynamicThemes.fixed(choice.dataset.themeChoice).catch(error=>toast(error.message||'Design konnte nicht gespeichert werden.')).finally(()=>{choice.disabled=false});return;}
  if(e.target.closest("[data-theme-close]"))$("#theme-picker")?.classList.remove("open");
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#theme-picker")?.classList.remove("open");});
@@ -1388,7 +1411,7 @@ function privateReportsPage(v){
 
 function legalPage(v){window.MVAAppLegal.mount(v,page);}
 function operatorStatsPage(v){const session=cloudSession;window.MVAPageStats?.mount(v,session,environment=>cloudFetch('/rest/v1/rpc/mva_operator_page_views',{session,method:'POST',headers:{Authorization:'Bearer '+session.token},body:JSON.stringify({p_environment:environment})}),()=>page==='operatorStats'&&storageMode==='cloud'&&cloudSession===session&&window.MVAPageStats?.permitted(session));}
-function render(){if(page==='operatorStats'&&!window.MVAPageStats?.permitted(storageMode==='cloud'?cloudSession:null))page='home';window.MVAPageStats?.record(page);mvaCommunityReset();updateNav();if(page!=='home')document.getElementById('app-overview-counter-footer')?.replaceChildren();let v=$('#view');v.className='main';({home:home,diary:diary,strains:strains,devices:devices,gallery:gallery,quests:quests,plantCatalog:plantCatalog,learn:learn,settings:settings,backup:backup,more:more,guestbook:guestbook,forum:forumPage,community:communityPage,privateReports:privateReportsPage,contact:contact,links:linksPage,operatorStats:operatorStatsPage,mission:missionPage,impressum:legalPage,datenschutz:legalPage,datensicherheit:legalPage,agb:legalPage}[page]||home)(v);ensureSupportFooter(v);}
+function render(){dynamicThemes.syncSession(storageMode==='cloud'?cloudSession:null);if(page==='operatorStats'&&!window.MVAPageStats?.permitted(storageMode==='cloud'?cloudSession:null))page='home';window.MVAPageStats?.record(page);mvaCommunityReset();updateNav();if(page!=='home')document.getElementById('app-overview-counter-footer')?.replaceChildren();let v=$('#view');v.className='main';({home:home,diary:diary,strains:strains,devices:devices,gallery:gallery,quests:quests,plantCatalog:plantCatalog,learn:learn,settings:settings,backup:backup,more:more,guestbook:guestbook,forum:forumPage,community:communityPage,privateReports:privateReportsPage,contact:contact,links:linksPage,operatorStats:operatorStatsPage,mission:missionPage,impressum:legalPage,datenschutz:legalPage,datensicherheit:legalPage,agb:legalPage}[page]||home)(v);ensureSupportFooter(v);}
 
 
 const FORUM_CATEGORIES=[{id:'general',de:'Allgemeines',en:'General',fr:'Général'},{id:'devices',de:'Vaporizer & Geräte',en:'Vaporizers & devices',fr:'Vaporisateurs et appareils'},{id:'exchange',de:'Erfahrungen & Austausch',en:'Experiences & exchange',fr:'Expériences et échanges'}];
@@ -3332,6 +3355,7 @@ async function initializeLocalApp(){
   console.error("IndexedDB-Initialisierung fehlgeschlagen; vorhandener lokaler Spielstand bleibt aktiv:",error);
   toast("Der vorhandene Spielstand wurde geladen, aber der größere lokale Speicher konnte nicht aktiviert werden. Bitte vor Änderungen ein JSON-Backup herunterladen. "+(error?.message||""));
  }
+ dynamicThemes.start();
  applyTheme();
  newBoot();
  handlePasswordRecovery();

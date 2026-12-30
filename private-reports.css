@@ -22,3 +22,18 @@
 .private-reports a.btn{text-decoration:none;white-space:normal}
 .sidebar .nav[data-page="privateReports"]>span:first-child{font-size:20px;flex:none}
 @media(max-width:600px){.private-reports .pr-report,.private-reports .pr-editor{padding:14px}.private-reports .pr-actions>.btn{max-width:100%;white-space:normal;flex:0 1 auto}}
+
+/* Optional writing guide, in the private editor and publication copy. */
+.private-reports .pr-writing-guide{border:1px solid var(--line,#d4ddd7);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#202b28);min-width:0;overflow:hidden}
+.private-reports .pr-writing-guide>summary{cursor:pointer;min-height:44px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;list-style:none}
+.private-reports .pr-writing-guide>summary::-webkit-details-marker{display:none}
+.private-reports .pr-writing-guide>summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 5px 0}
+.private-reports .pr-writing-guide[open]>summary::after{transform:rotate(225deg);margin:5px 4px 0 0}
+.private-reports .pr-writing-guide>summary:focus-visible{outline:2px solid var(--green,#315b4a);outline-offset:-3px;border-radius:12px}
+.private-reports .pr-writing-guide-content{border-top:1px solid var(--line,#d4ddd7);padding:14px;display:grid;gap:12px;line-height:1.55}
+.private-reports .pr-writing-guide-content p,.private-reports .pr-writing-guide-content h3,.private-reports .pr-writing-guide-content ul{margin:0}
+.private-reports .pr-writing-guide-content h3{font-size:1rem;margin-bottom:5px}
+.private-reports .pr-writing-guide-content ul{padding-inline-start:1.3rem}
+.private-reports .pr-writing-example{border-inline-start:3px solid var(--green,#315b4a);padding-inline-start:12px}
+.private-reports .pr-writing-privacy{font-size:.92em;color:var(--muted,var(--ink))}
+@media(max-width:600px){.private-reports .pr-writing-guide-content{padding:12px}}
