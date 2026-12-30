@@ -113,7 +113,7 @@
       "support.button":"Support via PayPal",
       "support.flyer.title":"Share the flyer",
       "support.flyer.text":"Help people discover MVA: download the information flyer, print it and share it with interested adults.",
-      "support.flyer.meta":"PDF · German · A4 · 4 flyers per page · black and white",
+      "support.flyer.meta":"PDF · A4 · 4 flyers per page · black and white",
       "support.flyer.button":"Download flyer (PDF)",
       "support.eyebrow":"SUPPORT THE PROJECT",
       "support.title":"MVA aims to stay free for everyone.",
@@ -259,7 +259,7 @@
       "support.button":"Soutenir via PayPal",
       "support.flyer.title":"Distribuer le flyer",
       "support.flyer.text":"Faites connaître MVA : téléchargez le flyer d’information, imprimez-le et partagez-le avec les adultes intéressés.",
-      "support.flyer.meta":"PDF · Allemand · A4 · 4 flyers par page · noir et blanc",
+      "support.flyer.meta":"PDF · A4 · 4 flyers par page · noir et blanc",
       "support.flyer.button":"Télécharger le flyer (PDF)",
       "support.eyebrow":"SOUTENIR LE PROJET",
       "support.title":"MVA souhaite rester gratuit pour tous.",
@@ -308,6 +308,12 @@
   const originalHtml = new WeakMap();
   const originalAttrs = new WeakMap();
   const readLanguage = () => {
+    // A language-qualified flyer QR takes precedence over saved/browser language.
+    const requested = new URLSearchParams(location.search).get("lang");
+    if (order.includes(requested)) {
+      try { localStorage.setItem("mva_language",requested); } catch (_) {}
+      return requested;
+    }
     let saved = null;
     try { saved = localStorage.getItem("mva_language"); } catch (_) {}
     if (order.includes(saved)) return saved;
@@ -331,6 +337,14 @@
 
   function applyLanguage() {
     document.documentElement.lang = language;
+    const downloads = document.querySelector(".support-downloads");
+    if (downloads) {
+      const links = Array.from(downloads.querySelectorAll("[data-flyer-lang]"));
+      const rank = code => code === language ? -1 : order.indexOf(code);
+      links.sort((a,b) => rank(a.dataset.flyerLang) - rank(b.dataset.flyerLang));
+      links.forEach(link => link.classList.toggle("is-preferred",link.dataset.flyerLang === language));
+      downloads.append(...links);
+    }
     document.querySelectorAll("[data-info-i18n]").forEach(el => {
       if (!originalText.has(el)) originalText.set(el,el.textContent);
       const key = el.getAttribute("data-info-i18n");
@@ -377,6 +391,12 @@
     if (!event.target.closest("#info-language-switch")) return;
     language = order[(order.indexOf(language)+1)%order.length];
     try { localStorage.setItem("mva_language",language); } catch (_) {}
+    // Make the manual choice persist on refresh, including links opened via a flyer.
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set("lang",language);
+      history.replaceState(null,"",url.href);
+    } catch (_) {}
     applyLanguage();
   });
   applyLanguage();
