@@ -1163,3 +1163,11 @@ body[data-theme] .more-icon.more-mountain[data-art="backup"]{background-position
 .theme-picker-dynamic>summary:focus-visible{outline:2px solid #315b4a;outline-offset:-3px;border-radius:12px}
 .theme-picker-dialog .theme-picker-dynamic>.dynamic-theme-panel{margin:0;padding:16px;border-top:1px solid #d4ddd7;background:#fff}
 @media(max-width:600px){.theme-picker-dynamic>summary{padding:12px}.theme-picker-dialog .theme-picker-dynamic>.dynamic-theme-panel{padding:12px}}
+
+/* Printable project flyers in app settings */
+.settings-support-flyers{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.settings-support-flyers h3{margin:0 0 7px}
+.settings-support-flyers .settings-hint{margin:0 0 9px}
+.settings-flyer-links{display:grid;gap:8px;max-width:420px}
+.settings-flyer-links .settings-flyer-link{display:flex;align-items:center;justify-content:flex-start;gap:10px;text-decoration:none;min-height:40px;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.settings-flyer-links .settings-flyer-preferred{font-size:15px;min-height:48px;font-weight:800}
