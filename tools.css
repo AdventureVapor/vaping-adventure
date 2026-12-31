@@ -1,0 +1,35 @@
+/* MVA Tools — themed, compact, accessible counter. */
+.sidebar .nav[data-nav-icon="tools"]::before,.mobile-nav-track>button[data-nav-icon="tools"]::before{content:"🛠";background:none;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink)}
+.mva-tools-grid{margin-top:24px}
+.mva-tool-card{display:grid;gap:14px;align-content:start;max-width:440px}
+.mva-tool-card h2{font-size:18px;margin:0 0 5px}
+.mva-tool-card .btn{justify-self:start;min-height:44px}
+.mva-tool-card-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--lime);color:var(--ink);font-weight:800;font-size:21px}
+.mva-puff-dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 70px #0005;padding:0;width:min(330px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto}
+.mva-puff-dialog::backdrop{background:#0007}
+.mva-puff-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:move;user-select:none}
+.mva-puff-header h2{margin:0;font:700 19px Manrope,sans-serif}
+.mva-puff-body{display:flex;flex-direction:column;align-items:center;padding:20px 20px 22px;gap:8px}
+.mva-puff-display{width:100%;display:flex;align-items:center;gap:5px;padding:5px 8px 5px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.mva-puff-display output{flex:1;min-width:0;font:700 clamp(28px,8vw,48px)/1.4 Manrope,sans-serif;font-variant-numeric:tabular-nums;text-align:center;overflow-wrap:anywhere;user-select:text}
+.mva-puff-copy,.mva-puff-close,.mva-puff-reset,.mva-puff-increment{display:grid;place-items:center;border:1px solid var(--line);background:var(--lime);color:var(--ink);font-weight:700;touch-action:manipulation}
+.mva-puff-copy,.mva-puff-close{width:44px;height:44px;border-radius:10px;flex:none;font-size:25px}
+.mva-copy-icon{width:22px;height:24px;position:relative}
+.mva-copy-icon::before,.mva-copy-icon::after{content:"";position:absolute;width:14px;height:17px;border:2px solid currentColor;border-radius:3px;background:var(--lime)}
+.mva-copy-icon::before{top:0;left:0}.mva-copy-icon::after{bottom:0;right:0}
+.mva-puff-status{width:100%;min-height:2em;text-align:center;font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.mva-puff-increment{border-radius:50%;width:140px;height:140px;background:var(--green);color:white;border-color:var(--green);font-size:40px;margin-bottom:12px;box-shadow:var(--shadow)}
+.mva-puff-reset{border-radius:50%;width:49px;height:49px;font-size:27px}
+.mva-puff-reset-label{font-size:12px;color:var(--ink)}
+.mva-puff-dialog button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.mva-puff-dialog button:active:not(:disabled){filter:brightness(.9)}
+.mva-puff-copy-field{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+@media(pointer:coarse){.mva-puff-header{cursor:default}}
+@media(max-height:500px){.mva-puff-body{padding:10px;gap:5px}.mva-puff-increment{width:100px;height:100px;margin-bottom:3px;font-size:32px}}
+
+body[data-theme="midnight"] .mva-puff-increment{color:#172235}
+
+/* Diary shortcut: aligned right on desktop; full-width row on compact screens. */
+.mva-diary-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
+.mva-diary-actions .btn{min-height:44px}
+@media(max-width:650px){.mva-diary-actions{width:100%;justify-content:space-between}.mva-diary-actions .btn:last-child{margin-left:auto}}
