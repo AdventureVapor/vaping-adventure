@@ -1,5 +1,12 @@
 # Vaping Adventure – Roadmap
 
+## Eigene MVA-Domain – Umstellungsplanung (01.01.2027)
+- [x] Betreiberentscheidung: `www.myvapingadventure.de` = öffentliche Info-Seite, `app.myvapingadventure.de` = App. Domain bei netcup im Kundenbereich vorhanden; 5,00 € Jahrespreis angezeigt, Status noch „Sobald aktiv“. Keine DNS- oder Pages-Änderung durchgeführt.
+- [ ] Nach Aktivierung: Domaininhaberschaft bei GitHub verifizieren; getrennte Pages-Bereitstellungen für Info und App vorbereiten, DNS-Einträge gezielt setzen, HTTPS für beide Hosts bestätigen. Keine Wildcard-DNS-Einträge.
+- [ ] Info-Auslieferung: bestehende Info-Seite mit DE/EN/FR, Styles, Bildern, Video, Downloads, Zähler und Rechtsseiten unverändert inhaltlich übernehmen; App-/Forum-/Gästebuchlinks, Canonical, Sprach-URLs, Sitemap und QR-Links gezielt aktualisieren. Bestehende GitHub-Info-URL zunächst erhalten.
+- [ ] App-Auslieferung: bestehende GitHub-URL ohne automatische Umleitung erhalten, bis Backup/Import, Cloud-Anmeldung und Abmeldung, Medien, Passwort-Reset/Redirect-Allowlist, Registrierungssperre sowie lokale Daten auf PC/iPhone geprüft wurden. Browser-Speicher ist ursprungsgebunden: ein neuer Host kann alte lokale Daten nicht direkt lesen. Keine automatische Löschung, kein Überschreiben und keine Migration von Benutzerdaten. Vor einer Umleitung gesonderte Abnahme.
+- [ ] Vor öffentlicher Umstellung Preview-Test, Funktions-/Links-/HTTPS-Abnahme, SEO-Umzug und Versionshistorie aktualisieren. Status: konzipiert, noch nicht live.
+
 ## Pflanzenwissen – unabhängiger Katalog (29.12.2026)
 - Erste 7 eigenständig recherchierte Einträge: gerätespezifische Herstellerangaben, separate traditionelle Arzneimittelanwendungen, Quellen und Wissensgrenzen, DE/EN/FR. Alte 85er-Quelltabelle bleibt privat archiviert; weitere Einträge erst nach Recherche. Keine Kontodaten oder Datenbankänderungen.
 
