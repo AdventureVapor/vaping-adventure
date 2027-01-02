@@ -1,5 +1,9 @@
 # Vaping Adventure – Roadmap
 
+## Puff-Counter / Stoppuhr – Produktionsfreigabe (02.01.2027)
+- Betreiber hat die Übernahme der Preview-Funktion ausdrücklich freigegeben. Minimieren/Wiederöffnen, Zeitmessung mm:ss mit Start/Stopp, getrennte Reset-Funktionen; Zeit läuft minimiert weiter, Schließen pausiert, Kontowechsel leert den flüchtigen Tool-Zustand. DE/EN/FR.
+- 6/6 deterministische Offline-Funktionstests des tatsächlichen Tool-Skripts mit simuliertem DOM und Uhr bestanden. JavaScript-Syntax bestätigt. Produktions-Quellcode übernommen; Browser-/Pages-Live-Abnahme noch zu bestätigen. Keine Änderungen an Cloud, Datenbank oder Tagebuchdaten.
+
 ## Cloud-Bestandskonten – korrigierter Stand (02.01.2027)
 - Ergänzender lesender Abgleich: 42/42 Hüllen mit `algorithm=A256GCM`, v1 und übereinstimmender Revision; 6/6 Konten mit aktivierter getrennter Cloud-Laufzeit und gesperrten Legacy-Schreibzugriffen.
 - 6/6 Offline-Vertragstests für Einwilligung bei bereits vorhandenen Gruppen erfolgreich (echte Clientmodule/WebCrypto; Auth/RLS/DOM simuliert). Testbestand absichtlich neuer als Legacy-Snapshot. Testskript und Abnahmeplan im Preview-Repository, Commit `83195d0`. Gehostete Erst-Einwilligung noch offen: bestehender Test-Guard ist auf ein einzelnes Neukonto beschränkt. Keine Umwidmung oder Änderung bestehender Konten; dediziertes Bestands-Testziel separat vorbereiten.

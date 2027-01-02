@@ -33,3 +33,18 @@ body[data-theme="midnight"] .mva-puff-increment{color:#172235}
 .mva-diary-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
 .mva-diary-actions .btn{min-height:44px}
 @media(max-width:650px){.mva-diary-actions{width:100%;justify-content:space-between}.mva-diary-actions .btn:last-child{margin-left:auto}}
+
+/* Independent stopwatch and non-modal minimized counter. */
+.mva-puff-window-actions{display:flex;gap:6px;flex:none}
+.mva-puff-time{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.mva-puff-time h3{margin:0;font:700 17px Manrope,sans-serif}
+.mva-puff-time-display{box-sizing:border-box}
+.mva-puff-time-display output{font-size:clamp(28px,8vw,40px);line-height:1.25}
+.mva-puff-time-toggle{min-width:120px;min-height:44px;border:1px solid var(--green);border-radius:12px;background:var(--green);color:white;font-size:16px;font-weight:700;touch-action:manipulation}
+body[data-theme="midnight"] .mva-puff-time-toggle{color:#172235}
+.mva-puff-dock{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:900;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 14px;min-height:48px;max-width:calc(100vw - 24px);border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:0 6px 24px #0005;font:700 14px Manrope,sans-serif;cursor:pointer;touch-action:manipulation}
+.mva-puff-dock[hidden]{display:none}
+.mva-puff-dock-values{display:flex;gap:7px;align-items:center;font-size:16px;font-variant-numeric:tabular-nums}
+.mva-puff-dock:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:900px){.mva-puff-dock{bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(max-height:740px){.mva-puff-body{padding:10px 16px;gap:5px}.mva-puff-increment{height:92px;width:92px;font-size:32px;margin-bottom:3px}.mva-puff-status{min-height:1.3em}.mva-puff-time{padding-top:8px;margin-top:4px;gap:5px}.mva-puff-header{padding:8px 12px}}

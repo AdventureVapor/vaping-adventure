@@ -1,5 +1,9 @@
 # Changelog
 
+## 02.01.2027 – Puff-Counter / Stoppuhr
+- Freigegebene Preview-Stoppuhr und Minimierfunktion in Produktionsquellcode übernommen (DE/EN/FR). Start/Stopp, Zeitanzeige, unabhängiger Zeit-Reset, Weiterlaufen im minimierten Zustand. Kein Cloudzugriff.
+- 6/6 Offline-Funktionstests bestanden; Live-Abnahme ausstehend.
+
 Alle relevanten Änderungen für My Vaping Adventure werden hier nachvollziehbar festgehalten.
 
 ## Version 1.3 – öffentliche Veröffentlichung
