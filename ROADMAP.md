@@ -1,6 +1,7 @@
 # Vaping Adventure – Roadmap
 
 ## Eigene MVA-Domain – Umstellungsplanung (01.01.2027)
+- **02.01.2027:** Domain aktiv, nächste Abrechnung 01.01.2028. GitHub-Account `AdventureVapor`: Domainverifizierung angelegt; TXT-Record bei netcup hinzugefügt (Upload 100 %, Bereitstellung noch ausstehend). Vorhandener A-Record unverändert; Verifizierung/HTTPS und beide Web-Hosts noch nicht live. Keine App- oder Benutzerdaten geändert.
 - [x] Betreiberentscheidung: `www.myvapingadventure.de` = öffentliche Info-Seite, `app.myvapingadventure.de` = App. Domain bei netcup im Kundenbereich vorhanden; 5,00 € Jahrespreis angezeigt, Status noch „Sobald aktiv“. Keine DNS- oder Pages-Änderung durchgeführt.
 - [ ] Nach Aktivierung: Domaininhaberschaft bei GitHub verifizieren; getrennte Pages-Bereitstellungen für Info und App vorbereiten, DNS-Einträge gezielt setzen, HTTPS für beide Hosts bestätigen. Keine Wildcard-DNS-Einträge.
 - [ ] Info-Auslieferung: bestehende Info-Seite mit DE/EN/FR, Styles, Bildern, Video, Downloads, Zähler und Rechtsseiten unverändert inhaltlich übernehmen; App-/Forum-/Gästebuchlinks, Canonical, Sprach-URLs, Sitemap und QR-Links gezielt aktualisieren. Bestehende GitHub-Info-URL zunächst erhalten.
