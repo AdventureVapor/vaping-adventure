@@ -2,7 +2,7 @@
 
 ## Puff-Counter / Stoppuhr – Produktionsfreigabe (02.01.2027)
 - Betreiber hat die Übernahme der Preview-Funktion ausdrücklich freigegeben. Minimieren/Wiederöffnen, Zeitmessung mm:ss mit Start/Stopp, getrennte Reset-Funktionen; Zeit läuft minimiert weiter, Schließen pausiert, Kontowechsel leert den flüchtigen Tool-Zustand. DE/EN/FR.
-- 6/6 deterministische Offline-Funktionstests des tatsächlichen Tool-Skripts mit simuliertem DOM und Uhr bestanden. JavaScript-Syntax bestätigt. Produktions-Quellcode übernommen; Browser-/Pages-Live-Abnahme noch zu bestätigen. Keine Änderungen an Cloud, Datenbank oder Tagebuchdaten.
+- 6/6 deterministische Offline-Funktionstests des tatsächlichen Tool-Skripts mit simuliertem DOM und Uhr bestanden. JavaScript-Syntax bestätigt. Produktions-Quellcode übernommen und Pages-Live-Abnahme im Desktop-Gastmodus bestätigt: Start/Stopp, minimiert weiterlaufende Anzeige, Wiederöffnen, Zeit-Reset bei unverändertem Puff-Zähler und separater Zähler-Reset. Mobile Abnahme noch offen. Keine Änderungen an Cloud, Datenbank oder Tagebuchdaten.
 
 ## Cloud-Bestandskonten – korrigierter Stand (02.01.2027)
 - Ergänzender lesender Abgleich: 42/42 Hüllen mit `algorithm=A256GCM`, v1 und übereinstimmender Revision; 6/6 Konten mit aktivierter getrennter Cloud-Laufzeit und gesperrten Legacy-Schreibzugriffen.
