@@ -1,6 +1,7 @@
 # Vaping Adventure – Roadmap
 
 ## Cloud-Einwilligung – Paralleltest (02.01.2027, nur Testumgebung)
+- **Live-Abnahme erfolgreich:** veröffentlichter Leseprüfknopf bestätigt 7/7 erreichbare Gruppen vor Widerruf in der PC-Testsitzung. Nach PC-Widerruf (Epoche 8) meldete das iPhone in seiner weiterhin offenen Sitzung ohne Neuladen 0 Spielstände und 0 Datengruppen lesbar und wurde abgemeldet. Serverseitig sind Widerruf und später erneute Einwilligung (Epoche 9) protokolliert; 7/7 A256GCM-Hüllen vorhanden, Revisionen unverändert (entries/photos jeweils 2, übrige 1). Erneute Entschlüsselung nach Epoche 9 noch vom Betreiber bestätigen lassen. Keine Produktionsdaten verändert.
 - Widerruf in der isolierten Testdatenbank bestätigt: Status `withdrawn`, Epoche 6; alle sieben Datengruppen weiterhin vorhanden. Neuladen am iPhone beendet die lokale Testsitzung, daher noch kein Nachweis für eine bestehende zweite Sitzung.
 - Preview-Live-Testseite um lesende Schaltfläche „Cloud-Zugriff erneut prüfen“ ergänzt. Fünf isolierte Mock-Tests bestanden. Quellcode committed; beim ersten Live-Abruf noch alte Version, Pages-Auslieferung nicht bestätigt. PC/iPhone-Abnahme ausstehend. Keine Änderung der Produktions-App oder produktiver Benutzer-/Cloud-Daten.
 
