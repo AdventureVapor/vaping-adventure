@@ -1,5 +1,11 @@
 # Vaping Adventure – Roadmap
 
+## Altformat-Migration – Vorprüfung (02.01.2027, ausschließlich Testumgebung)
+- Lesen der getrennten Testdatenbank: zwei ältere zugelassene Testkonten mit verschlüsseltem Legacy-Spielstand v2 und jeweils 0/7 getrennten Datengruppen; keine Teilmigration. Keine Produktionsdaten berührt.
+- 13/13 Migrationssimulationen bestanden (Node/WebCrypto, Mock-Datenbank und -Storage, speicherbasierter Ersatz für IndexedDB). Der Browser-/IndexedDB-Wiederherstellungstest wurde nicht erneut ausgeführt und bleibt offen.
+- Alte Vorprüfseite verweist auf Produktionskonfiguration: nicht für den Test nutzen. Neue isolierte Preview-Vorprüfung `new-account-test/legacy-preflight.html` (Commit `57446be`): nur Testkonto-Authentifizierung und Lesezugriffe, Prüfung der sieben Gruppen im Arbeitsspeicher, Medieninventar und zweiter Abgleich des unveränderten Ausgangsbestands. 6/6 Node-Mockfälle bestanden. Quellcode veröffentlicht im Preview-Repository; Pages-Auslieferung und authentifizierte Live-Prüfung noch zu bestätigen.
+- Nächste Schritte: Live-Vorprüfung mit älterem Testkonto, Backup und separate Freigabe zur ausschließlich isolierten Migration. Keine bestehende Datenbankzeile überschreiben oder löschen.
+
 ## Cloud-Einwilligung – Paralleltest (02.01.2027, nur Testumgebung)
 - **Wiederherstellung nach geräteübergreifendem Widerruf abgeschlossen:** Betreiber bestätigt nach erneuter Einwilligung 7/7 entschlüsselte Gruppen, 1 Testeintrag und 1 Testfoto. DB-Abgleich: Epoche 9 `granted`, alle sieben Revisionen weiterhin unverändert. Nächstes Arbeitspaket: bestehenden Altformat-Testbestand isoliert migrieren (Backup, unveränderter Altbestand, Medienvergleich, Konflikt- und Wiederanmeldetest); keine Kontenmigration in der Produktion vor separater Abnahme.
 - **Live-Abnahme erfolgreich:** veröffentlichter Leseprüfknopf bestätigt 7/7 erreichbare Gruppen vor Widerruf in der PC-Testsitzung. Nach PC-Widerruf (Epoche 8) meldete das iPhone in seiner weiterhin offenen Sitzung ohne Neuladen 0 Spielstände und 0 Datengruppen lesbar und wurde abgemeldet. Serverseitig sind Widerruf und später erneute Einwilligung (Epoche 9) protokolliert; 7/7 A256GCM-Hüllen vorhanden, Revisionen unverändert (entries/photos jeweils 2, übrige 1). Erneute Entschlüsselung nach Epoche 9 noch vom Betreiber bestätigen lassen. Keine Produktionsdaten verändert.
