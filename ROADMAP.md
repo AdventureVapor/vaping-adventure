@@ -1,5 +1,9 @@
 # Vaping Adventure – Roadmap
 
+## Cloud-Einwilligung – Paralleltest (02.01.2027, nur Testumgebung)
+- Widerruf in der isolierten Testdatenbank bestätigt: Status `withdrawn`, Epoche 6; alle sieben Datengruppen weiterhin vorhanden. Neuladen am iPhone beendet die lokale Testsitzung, daher noch kein Nachweis für eine bestehende zweite Sitzung.
+- Preview-Live-Testseite um lesende Schaltfläche „Cloud-Zugriff erneut prüfen“ ergänzt. Fünf isolierte Mock-Tests bestanden. Quellcode committed; beim ersten Live-Abruf noch alte Version, Pages-Auslieferung nicht bestätigt. PC/iPhone-Abnahme ausstehend. Keine Änderung der Produktions-App oder produktiver Benutzer-/Cloud-Daten.
+
 ## Eigene MVA-Domain – Umstellungsplanung (01.01.2027)
 - **02.01.2027:** Domain aktiv, nächste Abrechnung 01.01.2028. GitHub-Account `AdventureVapor`: Domainverifizierung angelegt; TXT-Record bei netcup hinzugefügt (Upload 100 %, Bereitstellung noch ausstehend). Vorhandener A-Record unverändert; Verifizierung/HTTPS und beide Web-Hosts noch nicht live. Keine App- oder Benutzerdaten geändert.
 - [x] Betreiberentscheidung: `www.myvapingadventure.de` = öffentliche Info-Seite, `app.myvapingadventure.de` = App. Domain bei netcup im Kundenbereich vorhanden; 5,00 € Jahrespreis angezeigt, Status noch „Sobald aktiv“. Keine DNS- oder Pages-Änderung durchgeführt.
